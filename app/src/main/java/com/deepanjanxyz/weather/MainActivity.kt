@@ -233,6 +233,17 @@ class MainActivity : ComponentActivity() {
   }
 }
 
+private fun exportSuccessText(
+  context: Context,
+  reminders: Int,
+  events: Int,
+  places: Int,
+): String =
+  context.getString(LocR.string.backup_exported_fmt, reminders, events, places)
+
+private fun exportFailureText(context: Context, reason: String): String =
+  context.getString(LocR.string.backup_export_failed_fmt, reason)
+
 @Composable
 private fun BangaDinRoot(
   container: AppContainer,
@@ -303,19 +314,15 @@ private fun BangaDinRoot(
             .exportToUri(uri)
             .onSuccess { summary ->
               backupStatusMessage =
-                context.getString(
-                  LocR.string.backup_exported_fmt,
+                exportSuccessText(
+                  context,
                   summary.remindersCount,
                   summary.eventsCount,
                   summary.placesCount,
                 )
             }
             .onFailure { err ->
-              backupStatusMessage =
-                context.getString(
-                  LocR.string.backup_export_failed_fmt,
-                  err.localizedMessage.orEmpty(),
-                )
+              backupStatusMessage = exportFailureText(context, err.localizedMessage.orEmpty())
             }
         }
       }
