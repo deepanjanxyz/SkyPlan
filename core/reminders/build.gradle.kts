@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-  namespace = "com.bangadin.core.reminders"
+  namespace = "com.deepanjanxyz.weather.core.reminders"
   compileSdk = 36
 
   defaultConfig {

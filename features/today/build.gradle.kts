@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-  namespace = "com.bangadin.features.today"
+  namespace = "com.deepanjanxyz.weather.features.today"
   compileSdk = 36
 
   defaultConfig {

@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-  namespace = "com.bangadin.core.calendar"
+  namespace = "com.deepanjanxyz.weather.core.calendar"
   compileSdk = 36
 
   defaultConfig {

@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-  namespace = "com.bangadin.core.localization"
+  namespace = "com.deepanjanxyz.weather.core.localization"
   compileSdk = 36
 
   defaultConfig {

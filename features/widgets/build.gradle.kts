@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-  namespace = "com.bangadin.features.widgets"
+  namespace = "com.deepanjanxyz.weather.features.widgets"
   compileSdk = 36
 
   defaultConfig {

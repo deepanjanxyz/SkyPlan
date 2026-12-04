@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:configure="com.bangadin.features.widgets.WidgetConfigureActivity"
+    android:configure="com.deepanjanxyz.weather.features.widgets.WidgetConfigureActivity"
     android:description="@string/widget_cal_agenda_desc"
     android:initialLayout="@layout/glance_default_loading_layout"
     android:minWidth="180dp"

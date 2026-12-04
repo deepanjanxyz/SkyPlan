@@ -7,11 +7,11 @@ plugins {
 }
 
 android {
-  namespace = "com.example"
+  namespace = "com.deepanjanxyz.weather"
   compileSdk { version = release(36) { minorApiLevel = 1 } }
 
   defaultConfig {
-    applicationId = "newcom.deepanjanxyz.calendar"
+    applicationId = "com.deepanjanxyz.weather"
     minSdk = 24
     targetSdk = 36
     versionCode = 1
