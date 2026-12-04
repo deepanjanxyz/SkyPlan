@@ -1,0 +1,508 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigation & General -->
+    <string name="nav_today">आज</string>
+    <string name="nav_calendar">पंचांग</string>
+    <string name="nav_reminders">रिमाइंडर</string>
+    <string name="nav_weather">मौसम</string>
+
+    <string name="btn_ok">ठीक है</string>
+    <string name="btn_cancel">रद्द करें</string>
+    <string name="btn_save">सहेजें</string>
+    <string name="btn_update">अपडेट करें</string>
+    <string name="btn_add">जोड़ें</string>
+    <string name="btn_edit">संपादित करें</string>
+    <string name="btn_done">पूर्ण</string>
+    <string name="btn_refresh">रिफ्रेश</string>
+    <string name="btn_view_all">सभी देखें</string>
+
+    <!-- Time Formatting -->
+    <string name="time_period_am">पूर्वाह्न</string>
+    <string name="time_period_pm">अपराह्न</string>
+    <string name="fmt_hour_period">%1$d %2$s</string>
+    <string name="fmt_hour_minute_period">%1$d:%2$02d %3$s</string>
+    <string name="fmt_meters">%1$d मी</string>
+    <string name="fmt_km">%1$d किमी</string>
+    <string name="fmt_minutes_short">%1$d मि</string>
+
+    <!-- Gregorian & Bengali Calendar Arrays -->
+    <string-array name="gregorian_months">
+        <item>जनवरी</item>
+        <item>फ़रवरी</item>
+        <item>मार्च</item>
+        <item>अप्रैल</item>
+        <item>मई</item>
+        <item>जून</item>
+        <item>जुलाई</item>
+        <item>अगस्त</item>
+        <item>सितंबर</item>
+        <item>अक्टूबर</item>
+        <item>नवंबर</item>
+        <item>दिसंबर</item>
+    </string-array>
+    <string-array name="gregorian_months_short">
+        <item>जन</item>
+        <item>फ़र</item>
+        <item>मार्च</item>
+        <item>अप्रै</item>
+        <item>मई</item>
+        <item>जून</item>
+        <item>जुल</item>
+        <item>अग</item>
+        <item>सित</item>
+        <item>अक्टू</item>
+        <item>नव</item>
+        <item>दिस</item>
+    </string-array>
+    <string-array name="weekdays_full">
+        <item>रविवार</item>
+        <item>सोमवार</item>
+        <item>मंगलवार</item>
+        <item>बुधवार</item>
+        <item>गुरुवार</item>
+        <item>शुक्रवार</item>
+        <item>शनिवार</item>
+    </string-array>
+    <string-array name="weekdays_short">
+        <item>रवि</item>
+        <item>सोम</item>
+        <item>मंगल</item>
+        <item>बुध</item>
+        <item>गुरु</item>
+        <item>शुक्र</item>
+        <item>शनि</item>
+    </string-array>
+    <string-array name="bengali_months">
+        <item>वैशाख</item>
+        <item>ज्येष्ठ</item>
+        <item>आषाढ़</item>
+        <item>श्रावण</item>
+        <item>भाद्र</item>
+        <item>आश्विन</item>
+        <item>कार्तिक</item>
+        <item>अग्रहायण</item>
+        <item>पौष</item>
+        <item>माघ</item>
+        <item>फाल्गुन</item>
+        <item>चैत्र</item>
+    </string-array>
+    <string-array name="bengali_months_short">
+        <item>वैशा</item>
+        <item>ज्ये</item>
+        <item>आषा</item>
+        <item>श्रा</item>
+        <item>भाद्र</item>
+        <item>आश्वि</item>
+        <item>कार्ति</item>
+        <item>अग्र</item>
+        <item>पौष</item>
+        <item>माघ</item>
+        <item>फाल्गु</item>
+        <item>चैत्र</item>
+    </string-array>
+    <string-array name="bengali_seasons">
+        <item>ग्रीष्म (गर्मी)</item>
+        <item>वर्षा (मानसून)</item>
+        <item>शरद</item>
+        <item>हेमंत</item>
+        <item>शीत (सर्दी)</item>
+        <item>वसंत</item>
+    </string-array>
+    <string-array name="tithi_names">
+        <item>प्रतिपदा</item>
+        <item>द्वितीया</item>
+        <item>तृतीया</item>
+        <item>चतुर्थी</item>
+        <item>पंचमी</item>
+        <item>षष्ठी</item>
+        <item>सप्तमी</item>
+        <item>अष्टमी</item>
+        <item>नवमी</item>
+        <item>दशमी</item>
+        <item>एकादशी</item>
+        <item>द्वादशी</item>
+        <item>त्रयोदशी</item>
+        <item>चतुर्दशी</item>
+        <item>पूर्णिमा</item>
+    </string-array>
+    <string name="tithi_purnima">पूर्णिमा</string>
+    <string name="tithi_amavasya">अमावस्या</string>
+    <string-array name="nakshatra_names">
+        <item>अश्विनी</item>
+        <item>भरणी</item>
+        <item>कृत्तिका</item>
+        <item>रोहिणी</item>
+        <item>मृगशिरा</item>
+        <item>आर्द्रा</item>
+        <item>पुनर्वसु</item>
+        <item>पुष्य</item>
+        <item>आश्लेषा</item>
+        <item>मघा</item>
+        <item>पूर्वाफाल्गुनी</item>
+        <item>उत्तराफाल्गुनी</item>
+        <item>हस्त</item>
+        <item>चित्रा</item>
+        <item>स्वाती</item>
+        <item>विशाखा</item>
+        <item>अनुराधा</item>
+        <item>ज्येष्ठा</item>
+        <item>मूल</item>
+        <item>पूर्वाषाढ़ा</item>
+        <item>उत्तराषाढ़ा</item>
+        <item>श्रवण</item>
+        <item>धनिष्ठा</item>
+        <item>शतभिषा</item>
+        <item>पूर्वभाद्रपद</item>
+        <item>उत्तरभाद्रपद</item>
+        <item>रेवती</item>
+    </string-array>
+
+    <!-- Calendar Modes & Labels -->
+    <string name="cal_mode_drik">भारतीय पंजिका (दृक्)</string>
+    <string name="cal_mode_revised">संशोधित बंगाब्द</string>
+    <string name="paksha_shukla">शुक्ल पक्ष</string>
+    <string name="paksha_krishna">कृष्ण पक्ष</string>
+    <string name="cal_era_bangabda">बंगाब्द</string>
+    <string name="cal_bangabda_full_fmt">%1$s %2$s, %3$s %4$s</string>
+    <string name="cal_today">आज</string>
+    <string name="cal_month_grid">मासिक ग्रिड</string>
+    <string name="cal_day_detail">दिन का विवरण</string>
+    <string name="cal_prev_month">पिछला महीना</string>
+    <string name="cal_next_month">अगला महीना</string>
+    <string name="cal_legend_reminder">रिमाइंडर</string>
+    <string name="cal_legend_festival">त्योहार / कार्यक्रम</string>
+    <string name="cal_panchang_solar">पंचांग और सूर्योदय-सूर्यास्त</string>
+    <string name="cal_panchang_line_fmt">%1$s · %2$s · नक्षत्र: %3$s</string>
+    <string name="cal_sunrise_label">सूर्योदय</string>
+    <string name="cal_sunset_label">सूर्यास्त</string>
+    <string name="cal_sunrise_fmt">सूर्योदय %1$s</string>
+    <string name="cal_sunset_fmt">सूर्यास्त %1$s</string>
+    <string name="cal_festivals_events">त्योहार और विशेष दिन</string>
+    <string name="cal_add_event">इवेंट जोड़ें</string>
+    <string name="cal_no_events">इस तिथि के लिए कोई त्योहार या कस्टम इवेंट नहीं है।</string>
+    <string name="cal_reminders_count">रिमाइंडर (%1$d)</string>
+    <string name="cal_add_reminder">रिमाइंडर जोड़ें</string>
+    <string name="cal_no_reminders_day">इस दिन अभी कोई रिमाइंडर नहीं है।</string>
+    <string name="cal_add_event_title">वर्षगांठ / कार्यक्रम जोड़ें</string>
+    <string name="cal_event_date_fmt">तिथि: %1$s</string>
+    <string name="cal_event_title_label">कार्यक्रम का शीर्षक</string>
+    <string name="cal_event_title_hint">जैसे: जन्मदिन, वर्षगांठ</string>
+    <string name="cal_event_note_label">नोट (वैकल्पिक)</string>
+    <string name="cal_repeat_annually">हर साल दोहराएं</string>
+    <string name="cal_delete_event_cd">इवेंट हटाएं</string>
+    <string name="cal_open_full_cd">पूरा कैलेंडर खोलें</string>
+    <string name="cal_numerals_regional">देवनागरी १, २</string>
+    <string name="cal_numerals_latin">अंग्रेज़ी 1, 2</string>
+
+    <!-- Festivals & Sankrantis -->
+    <string name="fest_pohela_boishakh">पोहेला बैशाख (बंगाली नव वर्ष)</string>
+    <string name="fest_rabindra_jayanti">रवींद्र जयंती</string>
+    <string name="fest_nazrul_jayanti">नज़रुल जयंती</string>
+    <string name="fest_baishe_shrabon">बाइशे श्रावण</string>
+    <string name="fest_bhadro_autumn">भाद्र उत्सव</string>
+    <string name="fest_poush_sankranti">पौष संक्रांति (मकर संक्रांति)</string>
+    <string name="fest_choitro_sankranti">चैत्र संक्रांति · चरक पूजा</string>
+    <string name="fest_bhadro_sankranti">विश्वकर्मा पूजा · भाद्र संक्रांति</string>
+    <string name="fest_month_sankranti_fmt">%1$s संक्रांति</string>
+    <string name="fest_jamai_shashthi">जमाई षष्ठी</string>
+    <string name="fest_rath_yatra">रथ यात्रा</string>
+    <string name="fest_jhulan_rakhi">झूलन पूर्णिमा · रक्षाबंधन</string>
+    <string name="fest_janmashtami">जन्माष्टमी</string>
+    <string name="fest_mahalaya">महालया (पितृ पक्ष समापन)</string>
+    <string name="fest_durga_shashthi">दुर्गा पूजा · महाषष्ठी</string>
+    <string name="fest_durga_saptami">दुर्गा पूजा · महासप्तमी</string>
+    <string name="fest_durga_ashtami">दुर्गा पूजा · महाष्टमी</string>
+    <string name="fest_durga_navami">दुर्गा पूजा · महानवमी</string>
+    <string name="fest_vijaya_dashami">विजया दशमी</string>
+    <string name="fest_lakshmi_puja">कोजागरी लक्ष्मी पूजा</string>
+    <string name="fest_kali_puja">काली पूजा · दीपावली</string>
+    <string name="fest_bhai_phonta">भाई दूज · भाई फोंटा</string>
+    <string name="fest_jagaddhatri_puja">जगद्धात्री पूजा</string>
+    <string name="fest_saraswati_puja">सरस्वती पूजा · वसंत पंचमी</string>
+    <string name="fest_shivaratri">महाशिवरात्रि</string>
+    <string name="fest_dol_jatra">डोल यात्रा · होली</string>
+    <string name="fest_english_new_year">अंग्रेज़ी नव वर्ष</string>
+    <string name="fest_vivekananda_jayanti">स्वामी विवेकानंद जयंती</string>
+    <string name="fest_netaji_jayanti">नेताजी सुभाषचंद्र बोस जयंती</string>
+    <string name="fest_republic_day">भारत का गणतंत्र दिवस</string>
+    <string name="fest_ekushey_february">अंतर्राष्ट्रीय मातृभाषा दिवस</string>
+    <string name="fest_independence_day">भारत का स्वतंत्रता दिवस</string>
+    <string name="fest_gandhi_jayanti">गांधी जयंती</string>
+    <string name="fest_christmas">क्रिसमस (बड़ा दिन)</string>
+    <string name="fest_purnima">पूर्णिमा</string>
+    <string name="fest_amavasya">अमावस्या</string>
+    <string name="fest_ekadashi">एकादशी</string>
+
+    <!-- Today Dashboard -->
+    <string name="today_horizon_cd">बंगाल क्षितिज</string>
+    <string name="today_live_weather">लाइव मौसम</string>
+    <string name="today_tap_set_location">लोकेशन अनुमति देने या शहर खोजने के लिए टैप करें</string>
+    <string name="today_set_location">लोकेशन चुनें</string>
+    <string name="today_upcoming_reminders">आगामी रिमाइंडर</string>
+    <string name="today_schedule_clear">कोई आगामी कार्य नहीं है</string>
+    <string name="today_schedule_clear_sub">बारिश के अलर्ट के साथ रिमाइंडर जोड़ें</string>
+
+    <!-- Weather & Location -->
+    <string name="weather_title">मौसम और स्थान</string>
+    <string name="weather_subtitle">आपके निर्देशांक पर ओपन-मीटियो लाइव पूर्वानुमान</string>
+    <string name="weather_search_city_cd">शहर खोजें</string>
+    <string name="weather_settings_cd">लोकेशन और ऐप सेटिंग्स</string>
+    <string name="weather_refresh_cd">मौसम रिफ्रेश करें</string>
+    <string name="weather_perm_title">लाइव मौसम के लिए लोकेशन अनुमति आवश्यक है</string>
+    <string name="weather_perm_body">स्वचालित अक्षांश/देशांतर ट्रैकिंग के लिए लोकेशन अनुमति दें या मैन्युअल रूप से शहर/निर्देशांक चुनें।</string>
+    <string name="weather_allow_location">लोकेशन की अनुमति दें</string>
+    <string name="weather_search_city_btn">शहर खोजें</string>
+    <string name="weather_set_coords_btn">निर्देशांक सेट करें</string>
+    <string name="weather_cached_suffix"> (सहेजा गया डेटा दिख रहा है)</string>
+    <string name="weather_active_coords_cd">सक्रिय निर्देशांक</string>
+    <string name="weather_coords_fmt">अक्षांश %1$.4f, देशांतर %2$.4f%3$s</string>
+    <string name="weather_coords_waiting">जीपीएस या शहर की प्रतीक्षा…</string>
+    <string name="weather_use_live_gps">लाइव जीपीएस उपयोग करें</string>
+    <string name="weather_manual_lat_lon">मैन्युअल अक्षांश/देशांतर</string>
+    <string name="weather_fetching">ओपन-मीटियो मौसम लोड हो रहा है…</string>
+    <string name="weather_no_cache_title">अभी कोई मौसम डेटा सहेजा नहीं गया है</string>
+    <string name="weather_no_cache_body">ओपन-मीटियो मौसम देखने के लिए लोकेशन अनुमति दें, शहर खोजें या निर्देशांक दर्ज करें।</string>
+    <string name="weather_choose_city">शहर चुनें</string>
+    <string name="weather_updated_fmt">अपडेट %1$s · ओपन-मीटियो · %2$s</string>
+    <string name="weather_feels_like_fmt">महसूस %1$s</string>
+    <string name="weather_rain_pct_fmt">बारिश %1$d%%</string>
+    <string name="weather_wind_kmh_fmt">हवा %1$.0f किमी/घं</string>
+    <string name="weather_hourly_title">२४ घंटे की बारिश और तापमान</string>
+    <string name="weather_seven_day_title">७ दिन का पूर्वानुमान</string>
+    <string name="weather_saved_places_title">सहेजे गए और हाल के स्थान</string>
+    <string name="weather_gps_history_tag">जीपीएस इतिहास</string>
+    <string name="weather_saved_place_tag">सहेजा गया स्थान</string>
+    <string name="weather_pin_place_cd">पिन करें</string>
+    <string name="weather_unpin_place_cd">अनपिन करें</string>
+    <string name="weather_delete_place_cd">स्थान हटाएं</string>
+    <string name="weather_search_sheet_title">शहर खोजें (ओपन-मीटियो)</string>
+    <string name="weather_city_label">शहर का नाम</string>
+    <string name="weather_city_hint">जैसे: कोलकाता, सिलीगुड़ी, शांतिनिकेतन, दिल्ली</string>
+    <string name="weather_search_failed">खोज विफल रही</string>
+    <string name="weather_manual_dialog_title">मैन्युअल निर्देशांक दर्ज करें</string>
+    <string name="weather_place_label_opt">स्थान का नाम (वैकल्पिक)</string>
+    <string name="weather_place_hint">जैसे: शांतिनिकेतन</string>
+    <string name="weather_lat_label">अक्षांश (-90 से 90)</string>
+    <string name="weather_lon_label">देशांतर (-180 से 180)</string>
+    <string name="weather_fetch_btn">मौसम देखें</string>
+    <string name="weather_custom_place_fmt">कस्टम (%1$.2f°, %2$.2f°)</string>
+    <string name="weather_rain_prob_cd">बारिश की संभावना</string>
+
+    <string name="weather_provider_gps">जीपीएस</string>
+    <string name="weather_provider_network">नेटवर्क</string>
+    <string name="weather_provider_manual">मैन्युअल</string>
+
+    <string name="weather_cond_clear">साफ आसमान</string>
+    <string name="weather_cond_partly_cloudy">आंशिक बादल</string>
+    <string name="weather_cond_overcast">घने बादल</string>
+    <string name="weather_cond_fog">कोहरा</string>
+    <string name="weather_cond_drizzle">बूंदाबांदी</string>
+    <string name="weather_cond_rain">बारिश</string>
+    <string name="weather_cond_heavy_rain">भारी बारिश</string>
+    <string name="weather_cond_snow">बर्फबारी</string>
+    <string name="weather_cond_thunderstorm">आंधी-तूफान</string>
+
+    <!-- Rain Summaries & Alerts -->
+    <string name="rain_expected_fmt">बारिश की संभावना (%1$s)</string>
+    <string name="rain_chance_at_hour_fmt">%2$s बजे %1$d%%</string>
+    <string name="rain_up_to_day_max_fmt">, दिन में अधिकतम %1$d%%</string>
+    <string name="rain_chance_only_fmt">%1$d%% संभावना</string>
+    <string name="rain_mm_suffix_fmt">, ~%1$.1f मिमी</string>
+    <string name="rain_peak_suffix_fmt"> · मुख्य समय %1$s</string>
+    <string name="rain_dry_clear_fmt">शुष्क और साफ (बारिश %1$d%%)</string>
+    <string name="rain_notif_alert_fmt">बारिश अलर्ट (%1$s): %2$d%% संभावना%3$s%4$s</string>
+    <string name="rain_notif_dry_fmt">मौसम (%1$s): साफ, बारिश %2$d%%</string>
+    <string name="rain_unavailable_beyond_fmt">%1$s के लिए पूर्वानुमान उपलब्ध नहीं (७ दिन की सीमा से परे)</string>
+    <string name="rain_unavailable_no_weather">बारिश अलर्ट देखने के लिए लोकेशन दें या शहर चुनें</string>
+    <string name="rain_unavailable_preview">बारिश अलर्ट देखने के लिए मौसम टैब में लोकेशन या शहर चुनें</string>
+    <string name="rain_unavailable_not_loaded">मौसम डेटा अभी लोड नहीं हुआ है</string>
+    <string name="weather_waiting_fix">जीपीएस या नेटवर्क सिग्नल की प्रतीक्षा…</string>
+    <string name="weather_no_coords_err">कोई निर्देशांक उपलब्ध नहीं है। लोकेशन चालू करें या शहर चुनें।</string>
+    <string name="weather_perm_missing_status">लोकेशन अनुमति नहीं दी गई। जीपीएस चालू करें या शहर खोजें।</string>
+    <string name="weather_perm_req_status">स्वचालित जीपीएस मौसम के लिए लोकेशन अनुमति आवश्यक है।</string>
+    <string name="weather_providers_disabled">डिवाइस सेटिंग्स में जीपीएस और नेटवर्क लोकेशन बंद हैं।</string>
+    <string name="weather_unreachable_err">ओपन-मीटियो मौसम सेवा से संपर्क नहीं हो सका।</string>
+
+    <!-- Settings & Backup -->
+    <string name="settings_title">भाषा, लोकेशन और बैकअप</string>
+    <string name="settings_language_title">ऐप की भाषा</string>
+    <string name="settings_temp_unit">तापमान इकाई</string>
+    <string name="settings_unit_c">सेल्सियस (°C)</string>
+    <string name="settings_unit_f">फ़ारेनहाइट (°F)</string>
+    <string name="settings_distance_threshold">लोकेशन बदलाव सीमा</string>
+    <string name="settings_refresh_interval">ऑटो-रिफ्रेश अंतराल</string>
+    <string name="settings_calendar_system">बंगाली पंचांग प्रणाली</string>
+    <string name="settings_regional_numerals">पंचांग में क्षेत्रीय अंक</string>
+    <string name="settings_dynamic_color">मटेरियल यू डायनामिक रंग (Android 12+)</string>
+    <string name="settings_backup_title">लोकल बैकअप और रीस्टोर (JSON)</string>
+    <string name="settings_export_json">JSON निर्यात</string>
+    <string name="settings_import_json">JSON आयात</string>
+    <string name="backup_exported_fmt">%1$d रिमाइंडर, %2$d इवेंट, %3$d स्थान निर्यात किए गए।</string>
+    <string name="backup_export_failed_fmt">निर्यात विफल: %1$s</string>
+    <string name="backup_restored_fmt">%1$d रिमाइंडर, %2$d इवेंट, %3$d स्थान पुनर्स्थापित किए गए।</string>
+    <string name="backup_import_failed_fmt">आयात विफल: %1$s</string>
+
+    <!-- Reminders & Notifications -->
+    <string name="reminders_title">रिमाइंडर</string>
+    <string name="reminders_subtitle">बंगाली पंजिका और ओपन-मीटियो बारिश पूर्वानुमान से जुड़ा</string>
+    <string name="reminders_add_cd">रिमाइंडर जोड़ें</string>
+    <string name="reminders_delete_cd">रिमाइंडर हटाएं</string>
+    <string name="reminders_notif_perm_title">सूचना अनुमति आवश्यक</string>
+    <string name="reminders_notif_perm_body">समय पर रिमाइंडर और बारिश की चेतावनी पाने के लिए सूचनाओं की अनुमति दें।</string>
+    <string name="reminders_enable_notif_btn">सूचनाएं चालू करें</string>
+    <string name="reminders_exact_perm_title">सटीक अलार्म अक्षम हैं</string>
+    <string name="reminders_exact_perm_body">सही समय पर अलार्म के लिए सिस्टम सेटिंग्स में अनुमति दें।</string>
+    <string name="reminders_allow_exact_btn">सटीक अलार्म अनुमति दें</string>
+    <string name="filter_upcoming">आगामी</string>
+    <string name="filter_today">आज</string>
+    <string name="filter_completed">पूर्ण</string>
+    <string name="filter_all">सभी</string>
+    <string name="cat_personal">व्यक्तिगत</string>
+    <string name="cat_outdoor">बाहर और यात्रा</string>
+    <string name="cat_cultural">पूजा और सांस्कृतिक</string>
+    <string name="cat_work">कार्य</string>
+    <string name="cat_health">स्वास्थ्य</string>
+    <string name="snooze_10m">+१० मि</string>
+    <string name="snooze_15m">+१५ मि</string>
+    <string name="snooze_1h">+१ घं</string>
+    <string name="snooze_tomorrow_8am">कल सुबह ८ बजे</string>
+    <string name="reminders_empty_today">आज के लिए कोई रिमाइंडर नहीं है</string>
+    <string name="reminders_empty_completed">अभी कोई पूर्ण रिमाइंडर नहीं है</string>
+    <string name="reminders_empty_upcoming">कोई आगामी रिमाइंडर नहीं</string>
+    <string name="reminders_empty_sub">बंगाली तिथि और बारिश अलर्ट के साथ रिमाइंडर बनाने के लिए नीचे टैप करें।</string>
+    <string name="reminders_create_btn">रिमाइंडर बनाएं</string>
+    <string name="reminders_rain_conflict_fmt">बारिश चेतावनी: %1$s</string>
+    <string name="reminders_weather_forecast_cd">मौसम पूर्वानुमान</string>
+    <string name="reminders_rain_alert_cd">बारिश अलर्ट</string>
+
+    <!-- Reminder Editor -->
+    <string name="editor_new_title">नया रिमाइंडर</string>
+    <string name="editor_edit_title">रिमाइंडर संपादित करें</string>
+    <string name="editor_title_label">शीर्षक</string>
+    <string name="editor_title_hint">जैसे: सुबह की सैर, बाज़ार, डॉक्टर</string>
+    <string name="editor_notes_label">नोट (वैकल्पिक)</string>
+    <string name="editor_category_label">श्रेणी</string>
+    <string name="editor_rain_conflict_title">बाहरी योजना के लिए बारिश की चेतावनी</string>
+    <string name="editor_rain_forecast_title_fmt">बारिश का पूर्वानुमान (%1$s)</string>
+    <string name="editor_weather_outlook_title_fmt">मौसम का हाल (%1$s)</string>
+    <string name="editor_save_btn">रिमाइंडर सहेजें</string>
+    <string name="editor_update_btn">अपडेट करें</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">बंगदिन रिमाइंडर</string>
+    <string name="notif_channel_desc">निर्धारित कैलेंडर और मौसम-आधारित दैनिक रिमाइंडर</string>
+    <string name="notif_action_done">पूर्ण करें</string>
+    <string name="notif_action_snooze_15m">१५ मि. स्नूज़</string>
+    <string name="notif_action_snooze_1h">१ घं. स्नूज़</string>
+
+    <!-- Home Screen Widgets & Config -->
+    <string name="widget_kind_weather">मौसम और बारिश विजेट</string>
+    <string name="widget_kind_clock">बंगाली-अंग्रेज़ी तिथि व घड़ी</string>
+    <string name="widget_kind_reminders">रिमाइंडर और बारिश अलर्ट</string>
+    <string name="widget_kind_quick_set">त्वरित शेड्यूल विजेट</string>
+    <string name="widget_weather_name">बंगदिन मौसम</string>
+    <string name="widget_tap_load_weather">ओपन-मीटियो लाइव मौसम देखने के लिए टैप करें</string>
+    <string name="widget_perm_needed_tap">लोकेशन अनुमति या शहर आवश्यक · सेट करने के लिए टैप करें</string>
+    <string name="widget_sync">सिंक</string>
+    <string name="widget_customize_cd">विजेट अनुकूलित करें</string>
+    <string name="widget_feels_fmt">महसूस %1$s</string>
+    <string name="widget_rain_pct_fmt">बारिश %1$d%%</string>
+    <string name="widget_rain_mm_fmt">बारिश %1$d%% (%2$.1f मिमी)</string>
+    <string name="widget_high_low_fmt">अधि:%1$s न्यू:%2$s</string>
+    <string name="widget_open_meteo_live">ओपन-मीटियो लाइव पूर्वानुमान</string>
+    <string name="widget_no_reminders">कोई आगामी रिमाइंडर नहीं</string>
+    <string name="widget_tap_schedule_rain">बारिश अलर्ट के साथ जोड़ने के लिए टैप करें</string>
+    <string name="widget_quick_schedule">त्वरित शेड्यूल</string>
+    <string name="widget_no_reminders_tap_below">कोई रिमाइंडर नहीं · नीचे समय चुनें</string>
+    <string name="widget_complete_cd">रिमाइंडर पूर्ण करें</string>
+    <string name="widget_customize_title">विजेट अनुकूलित करें</string>
+    <string name="widget_appearance_title">विजेट स्वरूप</string>
+    <string name="widget_temp_unit_title">तापमान इकाई</string>
+    <string name="widget_numerals_title">अंक शैली</string>
+    <string name="widget_apply_btn">विजेट लागू करें</string>
+    <string name="widget_theme_auto">स्वचालित (सिस्टम)</string>
+    <string name="widget_theme_light">हल्का (लाइट)</string>
+    <string name="widget_theme_dark">गहरा (डार्क)</string>
+    <string name="widget_theme_tinted">गर्म टेराकोटा</string>
+    <string name="widget_override_app">ऐप सेटिंग</string>
+    <string name="widget_override_c">सेल्सियस (°C)</string>
+    <string name="widget_override_f">फ़ारेनहाइट (°F)</string>
+    <string name="widget_override_regional">क्षेत्रीय (१, २)</string>
+    <string name="widget_override_english">अंग्रेज़ी (1, 2)</string>
+    <string name="widget_cfg_feels_like">महसूस होने वाला तापमान दिखाएं</string>
+    <string name="widget_cfg_rain_forecast">बारिश की संभावना दिखाएं</string>
+    <string name="widget_cfg_wind_sun">हवा व सूर्योदय-सूर्यास्त दिखाएं</string>
+    <string name="widget_cfg_coords">सक्रिय निर्देशांक व जीपीएस स्रोत दिखाएं</string>
+    <string name="widget_cfg_live_clock">लाइव घड़ी दिखाएं</string>
+    <string name="widget_cfg_bengali_date">भारतीय बंगाली तिथि व वर्ष दिखाएं</string>
+    <string name="widget_cfg_season">ऋतु व दिन दिखाएं</string>
+    <string name="widget_cfg_gregorian_date">अंग्रेज़ी तिथि दिखाएं</string>
+    <string name="widget_cfg_rain_badge">रिमाइंडर पर बारिश बैज दिखाएं</string>
+    <string name="widget_cfg_bengali_header">शीर्ष में बंगाली तिथि दिखाएं</string>
+    <string name="widget_cfg_live_temp">लाइव तापमान व शहर दिखाएं</string>
+
+    <!-- Dual Calendar Mode Selection & Deep Customization -->
+    <string name="cal_chooser_title">कैलेंडर दृश्य चुनें</string>
+    <string name="cal_chooser_subtitle">चुनें कि बंगाली और अंग्रेज़ी कैलेंडर कैसे दिखें।</string>
+    <string name="cal_focus_combined">संयुक्त बंगाली + अंग्रेज़ी</string>
+    <string name="cal_focus_combined_desc">भारतीय बंगाली पंजिका और अंग्रेज़ी तिथियाँ साथ-साथ देखें</string>
+    <string name="cal_focus_bengali">भारतीय बंगाली कैलेंडर</string>
+    <string name="cal_focus_bengali_desc">बंगाली तिथि, मास, बंगाब्द, ऋतु और तिथि को प्रमुख रखें</string>
+    <string name="cal_focus_english">अंग्रेज़ी / ग्रेगोरियन कैलेंडर</string>
+    <string name="cal_focus_english_desc">बंगाली संदर्भ के साथ अंग्रेज़ी माह व तिथि को प्रमुख रखें</string>
+    <string name="cal_chooser_open_btn">कैलेंडर खोलें</string>
+
+    <string name="cal_layout_week">साप्ताहिक</string>
+    <string name="cal_layout_agenda">एजेंडा व पूजा</string>
+    <string name="cal_customize_title">कैलेंडर अनुकूलित करें</string>
+    <string name="cal_customize_cd">कैलेंडर परतें और शैली अनुकूलित करें</string>
+    <string name="cal_primary_focus_label">मुख्य कैलेंडर प्राथमिकता</string>
+    <string name="cal_layout_label">कैलेंडर लेआउट</string>
+    <string name="cal_highlight_style_label">आज व विशेष हाइलाइट शैली</string>
+    <string name="cal_highlight_terracotta">टेराकोटा</string>
+    <string name="cal_highlight_saffron">गेंदा केसरिया</string>
+    <string name="cal_highlight_teal">मानसून टील</string>
+    <string name="cal_highlight_indigo">मध्यरात्रि नीला</string>
+    <string name="cal_visibility_layers_label">दृश्य कैलेंडर परतें</string>
+    <string name="cal_toggle_bengali_details">बंगाली तिथि, मास, ऋतु व तिथि</string>
+    <string name="cal_toggle_gregorian_dates">अंग्रेज़ी / ग्रेगोरियन तिथियाँ</string>
+    <string name="cal_toggle_pujas_festivals">पूजा, त्योहार व संक्रांति</string>
+    <string name="cal_toggle_user_events">रिमाइंडर व कस्टम कार्यक्रम</string>
+    <string name="cal_toggle_weather_rain">मौसम व बारिश संकेतक</string>
+    <string name="cal_agenda_upcoming_title">आगामी पूजा, त्योहार व रिमाइंडर</string>
+    <string name="cal_agenda_no_items">इस अवधि में कोई आगामी पूजा, त्योहार या रिमाइंडर नहीं है।</string>
+    <string name="cal_puja_badge">पूजा व त्योहार</string>
+    <string name="cal_sankranti_badge">संक्रांति</string>
+    <string name="cal_holiday_badge">अवकाश</string>
+    <string name="cal_custom_badge">कस्टम इवेंट</string>
+    <string name="cal_hidden_layer_note">कैलेंडर सेटिंग्स में यह परत छिपी हुई है</string>
+    <string name="cal_legend_today">आज</string>
+
+    <!-- Dedicated Dual Calendar Widgets -->
+    <string name="widget_kind_calendar_grid">बंगाली + अंग्रेज़ी ग्रिड कैलेंडर</string>
+    <string name="widget_kind_calendar_agenda">बंगाली + अंग्रेज़ी पूजा व एजेंडा</string>
+    <string name="widget_cal_switch_mode">दृश्य बदलें</string>
+    <string name="widget_cal_no_festivals_soon">कोई आगामी पूजा या रिमाइंडर नहीं</string>
+    <string name="widget_cal_today_tag">आज</string>
+    <string name="widget_cal_upcoming_pujas">आगामी पूजा व प्रमुख तिथियाँ</string>
+    <string name="widget_cfg_show_tithi">तिथि व ऋतु दिखाएं</string>
+    <string name="widget_cfg_show_festivals">पूजा, त्योहार व संक्रांति दिखाएं</string>
+    <string name="widget_cfg_show_reminders">आगामी रिमाइंडर दिखाएं</string>
+    <string name="widget_cfg_highlight_style">आज के दिन का रंग</string>
+
+    <!-- Design System Reusable UI Primitives -->
+    <string name="ds_loading_default">लोड हो रहा है…</string>
+    <string name="ds_empty_title_default">यहाँ अभी कुछ नहीं है</string>
+    <string name="ds_empty_message_default">बाद में देखें या कोई नया आइटम जोड़ें।</string>
+    <string name="ds_error_title_default">कुछ गड़बड़ हो गई</string>
+    <string name="ds_error_message_default">कृपया थोड़ी देर बाद फिर से प्रयास करें।</string>
+    <string name="ds_action_retry">पुनः प्रयास करें</string>
+    <string name="ds_action_dismiss">बंद करें</string>
+    <string name="ds_cd_navigate_back">वापस जाएँ</string>
+    <string name="ds_cd_close">बंद करें</string>
+    <string name="ds_cd_status_info">जानकारी</string>
+    <string name="ds_cd_status_success">सफल</string>
+    <string name="ds_cd_status_warning">चेतावनी</string>
+    <string name="ds_cd_status_error">त्रुटि</string>
+    <string name="ds_cd_empty_state">खाली स्थिति</string>
+</resources>

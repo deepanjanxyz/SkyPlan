@@ -1,0 +1,15 @@
+<resources>
+    <string name="widget_configure_title">উইজেট কাস্টমাইজ করুন</string>
+    <string name="widget_weather_label">বঙ্গদিন আবহাওয়া</string>
+    <string name="widget_weather_desc">ওপেন-মেটিও তাপমাত্রা, অনুভূত তাপ, বৃষ্টির পূর্বাভাস ও অবস্থান</string>
+    <string name="widget_clock_date_label">বঙ্গদিন ঘড়ি ও বাংলা তারিখ</string>
+    <string name="widget_clock_date_desc">লাইভ ঘড়ি ও বাংলা-ইংরেজি পঞ্জিকা তারিখ</string>
+    <string name="widget_reminders_label">বঙ্গদিন অনুস্মারক</string>
+    <string name="widget_reminders_desc">বৃষ্টির সতর্কতাসহ আসন্ন অনুস্মারক</string>
+    <string name="widget_quick_set_label">বঙ্গদিন দ্রুত সময়সূচী</string>
+    <string name="widget_quick_set_desc">বাংলা তারিখ, আবহাওয়া এবং দ্রুত অনুস্মারক সময়সূচী</string>
+    <string name="widget_cal_grid_label">বঙ্গদিন বাংলা-ইংরেজি ক্যালেন্ডার গ্রিড</string>
+    <string name="widget_cal_grid_desc">বাংলা ও ইংরেজি মাস/সপ্তাহ গ্রিড, আজকের রঙিন হাইলাইট ও মধ্যরাত আপডেট</string>
+    <string name="widget_cal_agenda_label">বঙ্গদিন পূজা ও সূচি (বাংলা + ইংরেজি)</string>
+    <string name="widget_cal_agenda_desc">বাংলা-ইংরেজি তারিখের সাথে আসন্ন পূজা, উৎসব, সংক্রান্তি ও অনুস্মারক</string>
+</resources>

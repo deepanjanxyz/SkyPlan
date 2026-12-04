@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">বঙ্গদিন</string>
+    <string name="nav_today">আজ</string>
+    <string name="nav_calendar">পঞ্জিকা</string>
+    <string name="nav_reminders">অনুস্মারক</string>
+    <string name="nav_weather">আবহাওয়া</string>
+</resources>

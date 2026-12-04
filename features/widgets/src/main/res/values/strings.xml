@@ -1,0 +1,15 @@
+<resources>
+    <string name="widget_configure_title">Customize Widget</string>
+    <string name="widget_weather_label">BangaDin Weather</string>
+    <string name="widget_weather_desc">Real-time Open-Meteo temperature, feels like, rain outlook, and location</string>
+    <string name="widget_clock_date_label">BangaDin Clock &amp; Bengali Date</string>
+    <string name="widget_clock_date_desc">Live clock alongside Indian Bengali and English dates</string>
+    <string name="widget_reminders_label">BangaDin Reminders</string>
+    <string name="widget_reminders_desc">Upcoming reminders with rain alerts, quick complete, and add actions</string>
+    <string name="widget_quick_set_label">BangaDin Quick Schedule</string>
+    <string name="widget_quick_set_desc">Combined Bengali date, weather, and 1-tap time slot reminder setup</string>
+    <string name="widget_cal_grid_label">BangaDin Calendar Grid (Bengali + English)</string>
+    <string name="widget_cal_grid_desc">Dual Bengali and Gregorian month/week grid with accented today and midnight rollover</string>
+    <string name="widget_cal_agenda_label">BangaDin Pujas &amp; Agenda (Bengali + English)</string>
+    <string name="widget_cal_agenda_desc">Bengali and English date paired with upcoming pujas, festivals, and reminders</string>
+</resources>
