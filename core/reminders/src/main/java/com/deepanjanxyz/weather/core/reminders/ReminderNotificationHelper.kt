@@ -1,6 +1,7 @@
 package com.deepanjanxyz.weather.core.reminders
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -77,11 +78,15 @@ object ReminderNotificationHelper {
     }
   }
 
+  // Guarded by hasNotificationPermission() below; notify() still needs the
+  // permission at the API level, which lint cannot infer across functions.
+  @SuppressLint("MissingPermission")
   fun showReminderNotification(
     context: Context,
     reminder: ReminderItem,
     rainSummaryLine: String? = null,
   ) {
+    if (!hasNotificationPermission(context)) return
     val lCtx = context.localized()
     ensureChannel(lCtx)
     if (!hasNotificationPermission(context)) return
