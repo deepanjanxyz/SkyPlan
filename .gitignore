@@ -16,3 +16,7 @@
 local.properties
 .env
 debug.keystore
+
+# python bytecode from CI helper scripts
+__pycache__/
+*.pyc
