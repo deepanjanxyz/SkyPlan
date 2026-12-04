@@ -244,6 +244,17 @@ private fun exportSuccessText(
 private fun exportFailureText(context: Context, reason: String): String =
   context.getString(LocR.string.backup_export_failed_fmt, reason)
 
+private fun importSuccessText(
+  context: Context,
+  reminders: Int,
+  events: Int,
+  places: Int,
+): String =
+  context.getString(LocR.string.backup_restored_fmt, reminders, events, places)
+
+private fun importFailureText(context: Context, reason: String): String =
+  context.getString(LocR.string.backup_import_failed_fmt, reason)
+
 @Composable
 private fun BangaDinRoot(
   container: AppContainer,
@@ -336,19 +347,15 @@ private fun BangaDinRoot(
             .importFromUri(uri)
             .onSuccess { summary ->
               backupStatusMessage =
-                context.getString(
-                  LocR.string.backup_restored_fmt,
+                importSuccessText(
+                  context,
                   summary.remindersCount,
                   summary.eventsCount,
                   summary.placesCount,
                 )
             }
             .onFailure { err ->
-              backupStatusMessage =
-                context.getString(
-                  LocR.string.backup_import_failed_fmt,
-                  err.localizedMessage.orEmpty(),
-                )
+              backupStatusMessage = importFailureText(context, err.localizedMessage.orEmpty())
             }
         }
       }
