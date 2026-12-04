@@ -5,7 +5,7 @@ plugins {
 
 android {
   namespace = "com.deepanjanxyz.weather.features.weather"
-  compileSdk = 36
+  compileSdk = 37
 
   defaultConfig {
     minSdk = 24
