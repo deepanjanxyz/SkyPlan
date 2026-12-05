@@ -25,7 +25,12 @@ android {
   // Release signing comes from the environment so the release workflow can supply
   // it. The keystore is PKCS12; the JDK detects the store type from the file, so
   // no explicit store type is needed here.
-  val releaseKeystore = file(System.getenv("KEYSTORE_PATH") ?: "${rootDir}/my-upload-key.p12")
+  // A relative KEYSTORE_PATH is relative to the repository root, not to app/, so it
+  // is resolved through rootProject. Plain file() inside this module would turn
+  // "app/keystore.p12" into "app/app/keystore.p12" and the signing config would be
+  // skipped, producing an unsigned release APK.
+  val releaseKeystore =
+    System.getenv("KEYSTORE_PATH")?.let { rootProject.file(it) } ?: rootProject.file("my-upload-key.p12")
   val releaseStorePass = System.getenv("SIGNING_STORE_PASSWORD") ?: System.getenv("STORE_PASSWORD")
   val releaseKeyAlias = System.getenv("SIGNING_KEY_ALIAS") ?: "upload"
   val releaseKeyPass = System.getenv("SIGNING_KEY_PASSWORD") ?: System.getenv("KEY_PASSWORD")
