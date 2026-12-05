@@ -48,7 +48,7 @@ jobs:
       - name: Decode release keystore
         run: |
           if [ -n "$SIGNING_KEYSTORE_BASE64" ]; then
-            printf '%s' "$SIGNING_KEYSTORE_BASE64" | tr -d ' \t\r\n' | base64 -d > "$KEYSTORE_PATH"
+            echo "$SIGNING_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_PATH"
           else
             echo "No release keystore secret is available; skipping. This is expected for pull requests opened from a fork."
           fi
