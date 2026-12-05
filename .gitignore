@@ -16,6 +16,10 @@
 local.properties
 .env
 debug.keystore
+# signing keystores: never commit these
+*.jks
+*.p12
+*.keystore
 
 # python bytecode from CI helper scripts
 __pycache__/

@@ -55,7 +55,7 @@ jobs:
     permissions:
       contents: write
     env:
-      KEYSTORE_PATH: app/keystore.jks
+      KEYSTORE_PATH: app/keystore.p12
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
@@ -345,9 +345,8 @@ jobs:
           fi
 
           # The keystore is PKCS12. A PKCS12 file is a DER SEQUENCE, so its first
-          # byte is 0x30 (48); a JKS file would start with 0xFE 0xED 0xFE 0xED.
-          # Checking the magic byte catches a truncated, double-encoded or
-          # JKS-shaped secret here rather than minutes later in the signing task.
+          # byte must be 0x30 (48). Checking the magic byte catches a truncated or
+          # double-encoded secret here rather than minutes later in the signing task.
           first_byte=$(head -c 1 "$KEYSTORE_PATH" | od -An -tu1 | tr -d ' \n')
           if [ "$first_byte" != "48" ]; then
             echo "🔴 Release failed: decoded keystore is not a PKCS12 file (first byte $first_byte, expected 48)."
