@@ -7,11 +7,11 @@ plugins {
 }
 
 android {
-  namespace = "com.deepanjanxyz.weather"
+  namespace = "com.deepanjanxyz.skyplan"
   compileSdk { version = release(37) }
 
   defaultConfig {
-    applicationId = "com.deepanjanxyz.weather"
+    applicationId = "com.deepanjanxyz.skyplan"
     minSdk = 24
     targetSdk = 36
     versionCode = 1

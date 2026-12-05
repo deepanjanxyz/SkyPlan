@@ -389,7 +389,7 @@
     <string name="editor_update_btn">अपडेट करें</string>
 
     <!-- Notifications -->
-    <string name="notif_channel_name">बंगदिन रिमाइंडर</string>
+    <string name="notif_channel_name">स्काईप्लान रिमाइंडर</string>
     <string name="notif_channel_desc">निर्धारित कैलेंडर और मौसम-आधारित दैनिक रिमाइंडर</string>
     <string name="notif_action_done">पूर्ण करें</string>
     <string name="notif_action_snooze_15m">१५ मि. स्नूज़</string>
@@ -400,7 +400,7 @@
     <string name="widget_kind_clock">बंगाली-अंग्रेज़ी तिथि व घड़ी</string>
     <string name="widget_kind_reminders">रिमाइंडर और बारिश अलर्ट</string>
     <string name="widget_kind_quick_set">त्वरित शेड्यूल विजेट</string>
-    <string name="widget_weather_name">बंगदिन मौसम</string>
+    <string name="widget_weather_name">स्काईप्लान मौसम</string>
     <string name="widget_tap_load_weather">ओपन-मीटियो लाइव मौसम देखने के लिए टैप करें</string>
     <string name="widget_perm_needed_tap">लोकेशन अनुमति या शहर आवश्यक · सेट करने के लिए टैप करें</string>
     <string name="widget_sync">सिंक</string>

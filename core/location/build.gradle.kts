@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-  namespace = "com.deepanjanxyz.weather.core.location"
+  namespace = "com.deepanjanxyz.skyplan.core.location"
   compileSdk = 37
 
   defaultConfig {

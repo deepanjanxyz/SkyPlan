@@ -89,8 +89,8 @@
             android:name=".WidgetDataChangedReceiver"
             android:exported="false">
             <intent-filter>
-                <action android:name="com.deepanjanxyz.weather.ACTION_WIDGET_REFRESH" />
-                <action android:name="com.deepanjanxyz.weather.ACTION_MIDNIGHT_ROLLOVER" />
+                <action android:name="com.deepanjanxyz.skyplan.ACTION_WIDGET_REFRESH" />
+                <action android:name="com.deepanjanxyz.skyplan.ACTION_MIDNIGHT_ROLLOVER" />
                 <action android:name="android.intent.action.TIME_SET" />
                 <action android:name="android.intent.action.DATE_CHANGED" />
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />

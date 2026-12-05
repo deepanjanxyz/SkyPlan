@@ -20,7 +20,7 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "BangaDin"
+rootProject.name = "SkyPlan"
 
 include(
   ":app",

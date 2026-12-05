@@ -249,7 +249,7 @@
     <string name="weather_settings_cd">Location and app settings</string>
     <string name="weather_refresh_cd">Refresh weather</string>
     <string name="weather_perm_title">Location permission needed for live weather</string>
-    <string name="weather_perm_body">Allow location access so BangaDin tracks latitude/longitude changes automatically, or search/enter coordinates manually.</string>
+    <string name="weather_perm_body">Allow location access so SkyPlan tracks latitude/longitude changes automatically, or search/enter coordinates manually.</string>
     <string name="weather_allow_location">Allow Location</string>
     <string name="weather_search_city_btn">Search City</string>
     <string name="weather_set_coords_btn">Set Coordinates</string>
@@ -348,7 +348,7 @@
     <string name="reminders_add_cd">Add reminder</string>
     <string name="reminders_delete_cd">Delete reminder</string>
     <string name="reminders_notif_perm_title">Notification permission needed</string>
-    <string name="reminders_notif_perm_body">Allow notifications so BangaDin can alert you with scheduled reminders and rain forecasts.</string>
+    <string name="reminders_notif_perm_body">Allow notifications so SkyPlan can alert you with scheduled reminders and rain forecasts.</string>
     <string name="reminders_enable_notif_btn">Enable Notifications</string>
     <string name="reminders_exact_perm_title">Exact alarms disabled</string>
     <string name="reminders_exact_perm_body">Allow exact alarms in system settings for on-the-minute reminders.</string>
@@ -389,7 +389,7 @@
     <string name="editor_update_btn">Update</string>
 
     <!-- Notifications -->
-    <string name="notif_channel_name">BangaDin Reminders</string>
+    <string name="notif_channel_name">SkyPlan Reminders</string>
     <string name="notif_channel_desc">Scheduled calendar and weather-aware daily reminders</string>
     <string name="notif_action_done">Mark Done</string>
     <string name="notif_action_snooze_15m">Snooze +15m</string>
@@ -400,7 +400,7 @@
     <string name="widget_kind_clock">Bengali-English Date &amp; Clock</string>
     <string name="widget_kind_reminders">Reminders &amp; Rain Alert</string>
     <string name="widget_kind_quick_set">Quick Schedule Widget</string>
-    <string name="widget_weather_name">BangaDin Weather</string>
+    <string name="widget_weather_name">SkyPlan Weather</string>
     <string name="widget_tap_load_weather">Tap to load live Open-Meteo weather</string>
     <string name="widget_perm_needed_tap">Location permission or city needed · Tap to set</string>
     <string name="widget_sync">Sync</string>

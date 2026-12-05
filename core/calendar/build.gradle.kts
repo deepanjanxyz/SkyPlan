@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-  namespace = "com.deepanjanxyz.weather.core.calendar"
+  namespace = "com.deepanjanxyz.skyplan.core.calendar"
   compileSdk = 37
 
   defaultConfig {

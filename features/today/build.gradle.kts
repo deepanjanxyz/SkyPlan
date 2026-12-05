@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-  namespace = "com.deepanjanxyz.weather.features.today"
+  namespace = "com.deepanjanxyz.skyplan.features.today"
   compileSdk = 37
 
   defaultConfig {

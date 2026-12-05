@@ -389,7 +389,7 @@
     <string name="editor_update_btn">আপডেট করুন</string>
 
     <!-- Notifications -->
-    <string name="notif_channel_name">বঙ্গদিন অনুস্মারক</string>
+    <string name="notif_channel_name">স্কাইপ্ল্যান অনুস্মারক</string>
     <string name="notif_channel_desc">বাংলা পঞ্জিকা এবং আবহাওয়া-ভিত্তিক দৈনিক অনুস্মারক</string>
     <string name="notif_action_done">সম্পন্ন</string>
     <string name="notif_action_snooze_15m">১৫ মি. স্থগিত</string>
@@ -400,7 +400,7 @@
     <string name="widget_kind_clock">বাংলা-ইংরেজি তারিখ ও ঘড়ি</string>
     <string name="widget_kind_reminders">অনুস্মারক ও বৃষ্টির সতর্কতা</string>
     <string name="widget_kind_quick_set">দ্রুত সময়সূচী উইজেট</string>
-    <string name="widget_weather_name">বঙ্গদিন আবহাওয়া</string>
+    <string name="widget_weather_name">স্কাইপ্ল্যান আবহাওয়া</string>
     <string name="widget_tap_load_weather">ওপেন-মেটিও আবহাওয়া দেখতে ট্যাপ করুন</string>
     <string name="widget_perm_needed_tap">অবস্থান অনুমতি বা শহর প্রয়োজন · ট্যাপ করুন</string>
     <string name="widget_sync">সিঙ্ক</string>
