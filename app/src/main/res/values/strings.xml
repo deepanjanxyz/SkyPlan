@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">SkyPlan</string>
+    <string name="nav_today">Today</string>
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_reminders">Reminders</string>
+    <string name="nav_weather">Weather</string>
+</resources>

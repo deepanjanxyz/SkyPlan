@@ -1,0 +1,15 @@
+<resources>
+    <string name="widget_configure_title">विजेट अनुकूलित करें</string>
+    <string name="widget_weather_label">स्काईप्लान मौसम</string>
+    <string name="widget_weather_desc">ओपन-मीटियो तापमान, बारिश पूर्वानुमान और लोकेशन</string>
+    <string name="widget_clock_date_label">स्काईप्लान घड़ी और बंगाली तिथि</string>
+    <string name="widget_clock_date_desc">लाइव घड़ी और बंगाली-अंग्रेज़ी पंचांग तिथि</string>
+    <string name="widget_reminders_label">स्काईप्लान रिमाइंडर</string>
+    <string name="widget_reminders_desc">बारिश अलर्ट और त्वरित पूर्ण विकल्प के साथ आगामी रिमाइंडर</string>
+    <string name="widget_quick_set_label">स्काईप्लान त्वरित शेड्यूल</string>
+    <string name="widget_quick_set_desc">संयुक्त बंगाली तिथि, मौसम और १-टैप रिमाइंडर शेड्यूल</string>
+    <string name="widget_cal_grid_label">स्काईप्लान बंगाली + अंग्रेज़ी कैलेंडर ग्रिड</string>
+    <string name="widget_cal_grid_desc">बंगाली और अंग्रेज़ी माह/सप्ताह ग्रिड, आज का हाइलाइट और मध्यरात्रि अपडेट</string>
+    <string name="widget_cal_agenda_label">स्काईप्लान पूजा और एजेंडा (बंगाली + अंग्रेज़ी)</string>
+    <string name="widget_cal_agenda_desc">बंगाली और अंग्रेज़ी तिथि के साथ आगामी पूजा, पर्व और रिमाइंडर</string>
+</resources>

@@ -1,0 +1,508 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Navigation & General -->
+    <string name="nav_today">Today</string>
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_reminders">Reminders</string>
+    <string name="nav_weather">Weather</string>
+
+    <string name="btn_ok">OK</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_update">Update</string>
+    <string name="btn_add">Add</string>
+    <string name="btn_edit">Edit</string>
+    <string name="btn_done">Done</string>
+    <string name="btn_refresh">Refresh</string>
+    <string name="btn_view_all">View All</string>
+
+    <!-- Time Formatting -->
+    <string name="time_period_am">AM</string>
+    <string name="time_period_pm">PM</string>
+    <string name="fmt_hour_period">%1$d %2$s</string>
+    <string name="fmt_hour_minute_period">%1$d:%2$02d %3$s</string>
+    <string name="fmt_meters">%1$d m</string>
+    <string name="fmt_km">%1$d km</string>
+    <string name="fmt_minutes_short">%1$dm</string>
+
+    <!-- Gregorian & Bengali Calendar Arrays -->
+    <string-array name="gregorian_months">
+        <item>January</item>
+        <item>February</item>
+        <item>March</item>
+        <item>April</item>
+        <item>May</item>
+        <item>June</item>
+        <item>July</item>
+        <item>August</item>
+        <item>September</item>
+        <item>October</item>
+        <item>November</item>
+        <item>December</item>
+    </string-array>
+    <string-array name="gregorian_months_short">
+        <item>Jan</item>
+        <item>Feb</item>
+        <item>Mar</item>
+        <item>Apr</item>
+        <item>May</item>
+        <item>Jun</item>
+        <item>Jul</item>
+        <item>Aug</item>
+        <item>Sep</item>
+        <item>Oct</item>
+        <item>Nov</item>
+        <item>Dec</item>
+    </string-array>
+    <string-array name="weekdays_full">
+        <item>Sunday</item>
+        <item>Monday</item>
+        <item>Tuesday</item>
+        <item>Wednesday</item>
+        <item>Thursday</item>
+        <item>Friday</item>
+        <item>Saturday</item>
+    </string-array>
+    <string-array name="weekdays_short">
+        <item>Sun</item>
+        <item>Mon</item>
+        <item>Tue</item>
+        <item>Wed</item>
+        <item>Thu</item>
+        <item>Fri</item>
+        <item>Sat</item>
+    </string-array>
+    <string-array name="bengali_months">
+        <item>Boishakh</item>
+        <item>Joishtho</item>
+        <item>Asharh</item>
+        <item>Shrabon</item>
+        <item>Bhadro</item>
+        <item>Ashwin</item>
+        <item>Kartik</item>
+        <item>Ogrohayon</item>
+        <item>Poush</item>
+        <item>Magh</item>
+        <item>Falgun</item>
+        <item>Choitro</item>
+    </string-array>
+    <string-array name="bengali_months_short">
+        <item>Boi</item>
+        <item>Joi</item>
+        <item>Ash</item>
+        <item>Shr</item>
+        <item>Bha</item>
+        <item>Asw</item>
+        <item>Kar</item>
+        <item>Ogr</item>
+        <item>Pou</item>
+        <item>Mag</item>
+        <item>Fal</item>
+        <item>Cho</item>
+    </string-array>
+    <string-array name="bengali_seasons">
+        <item>Grishmo (Summer)</item>
+        <item>Borsha (Monsoon)</item>
+        <item>Shorot (Autumn)</item>
+        <item>Hemonto (Late Autumn)</item>
+        <item>Sheet (Winter)</item>
+        <item>Bosonto (Spring)</item>
+    </string-array>
+    <string-array name="tithi_names">
+        <item>Pratipada</item>
+        <item>Dwitiya</item>
+        <item>Tritiya</item>
+        <item>Chaturthi</item>
+        <item>Panchami</item>
+        <item>Shashthi</item>
+        <item>Saptami</item>
+        <item>Ashtami</item>
+        <item>Navami</item>
+        <item>Dashami</item>
+        <item>Ekadashi</item>
+        <item>Dwadashi</item>
+        <item>Trayodashi</item>
+        <item>Chaturdashi</item>
+        <item>Purnima</item>
+    </string-array>
+    <string name="tithi_purnima">Purnima</string>
+    <string name="tithi_amavasya">Amavasya</string>
+    <string-array name="nakshatra_names">
+        <item>Ashwini</item>
+        <item>Bharani</item>
+        <item>Krittika</item>
+        <item>Rohini</item>
+        <item>Mrigashira</item>
+        <item>Ardra</item>
+        <item>Punarvasu</item>
+        <item>Pushya</item>
+        <item>Ashlesha</item>
+        <item>Magha</item>
+        <item>Purva Phalguni</item>
+        <item>Uttara Phalguni</item>
+        <item>Hasta</item>
+        <item>Chitra</item>
+        <item>Swati</item>
+        <item>Vishakha</item>
+        <item>Anuradha</item>
+        <item>Jyeshtha</item>
+        <item>Mula</item>
+        <item>Purva Ashadha</item>
+        <item>Uttara Ashadha</item>
+        <item>Shravana</item>
+        <item>Dhanishta</item>
+        <item>Shatabhisha</item>
+        <item>Purva Bhadrapada</item>
+        <item>Uttara Bhadrapada</item>
+        <item>Revati</item>
+    </string-array>
+
+    <!-- Calendar Modes & Labels -->
+    <string name="cal_mode_drik">Indian Panjika (Drik)</string>
+    <string name="cal_mode_revised">Revised Bangabda</string>
+    <string name="paksha_shukla">Shukla Paksha</string>
+    <string name="paksha_krishna">Krishna Paksha</string>
+    <string name="cal_era_bangabda">BS</string>
+    <string name="cal_bangabda_full_fmt">%1$s %2$s, %3$s %4$s</string>
+    <string name="cal_today">Today</string>
+    <string name="cal_month_grid">Month Grid</string>
+    <string name="cal_day_detail">Day Detail</string>
+    <string name="cal_prev_month">Previous month</string>
+    <string name="cal_next_month">Next month</string>
+    <string name="cal_legend_reminder">Reminder</string>
+    <string name="cal_legend_festival">Festival / Event</string>
+    <string name="cal_panchang_solar">Panchang &amp; Solar Timings</string>
+    <string name="cal_panchang_line_fmt">%1$s · %2$s · Nakshatra: %3$s</string>
+    <string name="cal_sunrise_label">Sunrise</string>
+    <string name="cal_sunset_label">Sunset</string>
+    <string name="cal_sunrise_fmt">Sunrise %1$s</string>
+    <string name="cal_sunset_fmt">Sunset %1$s</string>
+    <string name="cal_festivals_events">Festivals &amp; Events</string>
+    <string name="cal_add_event">Add Event</string>
+    <string name="cal_no_events">No festivals or custom events recorded for this date.</string>
+    <string name="cal_reminders_count">Reminders (%1$d)</string>
+    <string name="cal_add_reminder">Add Reminder</string>
+    <string name="cal_no_reminders_day">No reminders on this day yet.</string>
+    <string name="cal_add_event_title">Add Anniversary / Event</string>
+    <string name="cal_event_date_fmt">Date: %1$s</string>
+    <string name="cal_event_title_label">Event title</string>
+    <string name="cal_event_title_hint">e.g., Parents Anniversary, Birthday</string>
+    <string name="cal_event_note_label">Note (optional)</string>
+    <string name="cal_repeat_annually">Repeat every year</string>
+    <string name="cal_delete_event_cd">Delete custom event</string>
+    <string name="cal_open_full_cd">Open full calendar</string>
+    <string name="cal_numerals_regional">Regional Numerals</string>
+    <string name="cal_numerals_latin">Latin 1, 2</string>
+
+    <!-- Festivals & Sankrantis -->
+    <string name="fest_pohela_boishakh">Pohela Boishakh (Bengali New Year)</string>
+    <string name="fest_rabindra_jayanti">Rabindra Jayanti</string>
+    <string name="fest_nazrul_jayanti">Nazrul Jayanti</string>
+    <string name="fest_baishe_shrabon">Baishe Shrabon</string>
+    <string name="fest_bhadro_autumn">Bhadro Mid-Autumn</string>
+    <string name="fest_poush_sankranti">Poush Sankranti (Makar Sankranti)</string>
+    <string name="fest_choitro_sankranti">Chaitra Sankranti (Charak Puja)</string>
+    <string name="fest_bhadro_sankranti">Vishwakarma Puja / Bhadro Sankranti</string>
+    <string name="fest_month_sankranti_fmt">%1$s Sankranti</string>
+    <string name="fest_jamai_shashthi">Jamai Shashthi</string>
+    <string name="fest_rath_yatra">Rath Yatra</string>
+    <string name="fest_jhulan_rakhi">Jhulan &amp; Rakhi Purnima</string>
+    <string name="fest_janmashtami">Janmashtami</string>
+    <string name="fest_mahalaya">Mahalaya (Pitri Paksha Ends)</string>
+    <string name="fest_durga_shashthi">Durga Puja · Maha Shashthi</string>
+    <string name="fest_durga_saptami">Durga Puja · Maha Saptami</string>
+    <string name="fest_durga_ashtami">Durga Puja · Maha Ashtami</string>
+    <string name="fest_durga_navami">Durga Puja · Maha Navami</string>
+    <string name="fest_vijaya_dashami">Vijaya Dashami</string>
+    <string name="fest_lakshmi_puja">Kojagori Lakshmi Puja</string>
+    <string name="fest_kali_puja">Kali Puja &amp; Deepavali</string>
+    <string name="fest_bhai_phonta">Bhai Phonta</string>
+    <string name="fest_jagaddhatri_puja">Jagaddhatri Puja (Navami)</string>
+    <string name="fest_saraswati_puja">Saraswati Puja (Vasant Panchami)</string>
+    <string name="fest_shivaratri">Maha Shivaratri</string>
+    <string name="fest_dol_jatra">Dol Jatra (Holi)</string>
+    <string name="fest_english_new_year">English New Year</string>
+    <string name="fest_vivekananda_jayanti">Swami Vivekananda Jayanti</string>
+    <string name="fest_netaji_jayanti">Netaji Subhas Chandra Bose Jayanti</string>
+    <string name="fest_republic_day">Republic Day of India</string>
+    <string name="fest_ekushey_february">Ekushey February (Mother Language Day)</string>
+    <string name="fest_independence_day">Independence Day of India</string>
+    <string name="fest_gandhi_jayanti">Gandhi Jayanti</string>
+    <string name="fest_christmas">Christmas Day (Boro Din)</string>
+    <string name="fest_purnima">Purnima</string>
+    <string name="fest_amavasya">Amavasya</string>
+    <string name="fest_ekadashi">Ekadashi</string>
+
+    <!-- Today Dashboard -->
+    <string name="today_horizon_cd">Bengal golden hour horizon</string>
+    <string name="today_live_weather">Live Weather</string>
+    <string name="today_tap_set_location">Tap to allow location or search a city via Open-Meteo</string>
+    <string name="today_set_location">Set Location</string>
+    <string name="today_upcoming_reminders">Upcoming Reminders</string>
+    <string name="today_schedule_clear">Your schedule is clear</string>
+    <string name="today_schedule_clear_sub">Add a reminder to get rain-aware notifications</string>
+
+    <!-- Weather & Location -->
+    <string name="weather_title">Weather &amp; Places</string>
+    <string name="weather_subtitle">Live Open-Meteo forecasts at your coordinates</string>
+    <string name="weather_search_city_cd">Search city</string>
+    <string name="weather_settings_cd">Location and app settings</string>
+    <string name="weather_refresh_cd">Refresh weather</string>
+    <string name="weather_perm_title">Location permission needed for live weather</string>
+    <string name="weather_perm_body">Allow location access so SkyPlan tracks latitude/longitude changes automatically, or search/enter coordinates manually.</string>
+    <string name="weather_allow_location">Allow Location</string>
+    <string name="weather_search_city_btn">Search City</string>
+    <string name="weather_set_coords_btn">Set Coordinates</string>
+    <string name="weather_cached_suffix"> (Showing cached data)</string>
+    <string name="weather_active_coords_cd">Active coordinates</string>
+    <string name="weather_coords_fmt">Lat %1$.4f, Lon %2$.4f%3$s</string>
+    <string name="weather_coords_waiting">Coordinates awaiting GPS or city</string>
+    <string name="weather_use_live_gps">Use Live GPS</string>
+    <string name="weather_manual_lat_lon">Manual Lat/Lon</string>
+    <string name="weather_fetching">Fetching Open-Meteo weather…</string>
+    <string name="weather_no_cache_title">No weather data cached yet</string>
+    <string name="weather_no_cache_body">Grant location permission, search for a city, or enter coordinates to load Open-Meteo weather.</string>
+    <string name="weather_choose_city">Choose a City</string>
+    <string name="weather_updated_fmt">Updated %1$s · Open-Meteo · %2$s</string>
+    <string name="weather_feels_like_fmt">Feels like %1$s</string>
+    <string name="weather_rain_pct_fmt">Rain %1$d%%</string>
+    <string name="weather_wind_kmh_fmt">Wind %1$.0f km/h</string>
+    <string name="weather_hourly_title">24-Hour Rain &amp; Temperature Timeline</string>
+    <string name="weather_seven_day_title">7-Day Forecast</string>
+    <string name="weather_saved_places_title">Saved &amp; Recent Places</string>
+    <string name="weather_gps_history_tag">GPS history</string>
+    <string name="weather_saved_place_tag">Saved place</string>
+    <string name="weather_pin_place_cd">Pin place</string>
+    <string name="weather_unpin_place_cd">Unpin place</string>
+    <string name="weather_delete_place_cd">Delete saved place</string>
+    <string name="weather_search_sheet_title">Search City (Open-Meteo)</string>
+    <string name="weather_city_label">City name</string>
+    <string name="weather_city_hint">e.g., Kolkata, Siliguri, Santiniketan, Delhi</string>
+    <string name="weather_search_failed">Search failed</string>
+    <string name="weather_manual_dialog_title">Manual Coordinate Override</string>
+    <string name="weather_place_label_opt">Place label (optional)</string>
+    <string name="weather_place_hint">e.g., Shantiniketan</string>
+    <string name="weather_lat_label">Latitude (-90 to 90)</string>
+    <string name="weather_lon_label">Longitude (-180 to 180)</string>
+    <string name="weather_fetch_btn">Fetch Weather</string>
+    <string name="weather_custom_place_fmt">Custom (%1$.2f°, %2$.2f°)</string>
+    <string name="weather_rain_prob_cd">Rain probability</string>
+
+    <string name="weather_provider_gps">GPS</string>
+    <string name="weather_provider_network">Network</string>
+    <string name="weather_provider_manual">Manual</string>
+
+    <string name="weather_cond_clear">Clear sky</string>
+    <string name="weather_cond_partly_cloudy">Partly cloudy</string>
+    <string name="weather_cond_overcast">Overcast</string>
+    <string name="weather_cond_fog">Fog &amp; mist</string>
+    <string name="weather_cond_drizzle">Drizzle</string>
+    <string name="weather_cond_rain">Rain</string>
+    <string name="weather_cond_heavy_rain">Heavy rain</string>
+    <string name="weather_cond_snow">Snow</string>
+    <string name="weather_cond_thunderstorm">Thunderstorm</string>
+
+    <!-- Rain Summaries & Alerts -->
+    <string name="rain_expected_fmt">Rain expected (%1$s)</string>
+    <string name="rain_chance_at_hour_fmt">%1$d%% at %2$s</string>
+    <string name="rain_up_to_day_max_fmt">, up to %1$d%% day max</string>
+    <string name="rain_chance_only_fmt">%1$d%% chance</string>
+    <string name="rain_mm_suffix_fmt">, ~%1$.1f mm</string>
+    <string name="rain_peak_suffix_fmt"> · peak %1$s</string>
+    <string name="rain_dry_clear_fmt">Dry &amp; clear (%1$d%% rain chance)</string>
+    <string name="rain_notif_alert_fmt">Rain alert (%1$s): %2$d%% chance%3$s%4$s</string>
+    <string name="rain_notif_dry_fmt">Weather (%1$s): Dry, %2$d%% rain chance</string>
+    <string name="rain_unavailable_beyond_fmt">No forecast for %1$s (beyond 7-day Open-Meteo range)</string>
+    <string name="rain_unavailable_no_weather">Enable location or choose a city in Weather to see rain alerts</string>
+    <string name="rain_unavailable_preview">Enable location or select a city in Weather to preview rain alerts</string>
+    <string name="rain_unavailable_not_loaded">Weather data not loaded yet</string>
+    <string name="weather_waiting_fix">Waiting for GPS or Network fix…</string>
+    <string name="weather_no_coords_err">No coordinates available yet. Enable location or select a city.</string>
+    <string name="weather_perm_missing_status">Location permission not granted. Allow GPS/Network access or search/select a city.</string>
+    <string name="weather_perm_req_status">Location permission required for automatic GPS weather.</string>
+    <string name="weather_providers_disabled">GPS and Network location providers are disabled in device settings.</string>
+    <string name="weather_unreachable_err">Unable to reach Open-Meteo weather service.</string>
+
+    <!-- Settings & Backup -->
+    <string name="settings_title">Language, Location &amp; Backup</string>
+    <string name="settings_language_title">App Language</string>
+    <string name="settings_temp_unit">Temperature unit</string>
+    <string name="settings_unit_c">Celsius (°C)</string>
+    <string name="settings_unit_f">Fahrenheit (°F)</string>
+    <string name="settings_distance_threshold">Location change threshold</string>
+    <string name="settings_refresh_interval">Auto-refresh interval</string>
+    <string name="settings_calendar_system">Bengali calendar system</string>
+    <string name="settings_regional_numerals">Regional numerals in calendar</string>
+    <string name="settings_dynamic_color">Material You dynamic colors (Android 12+)</string>
+    <string name="settings_backup_title">Local Backup &amp; Restore (JSON)</string>
+    <string name="settings_export_json">Export JSON</string>
+    <string name="settings_import_json">Import JSON</string>
+    <string name="backup_exported_fmt">Exported %1$d reminders, %2$d events, %3$d places.</string>
+    <string name="backup_export_failed_fmt">Export failed: %1$s</string>
+    <string name="backup_restored_fmt">Restored %1$d reminders, %2$d events, %3$d places.</string>
+    <string name="backup_import_failed_fmt">Import failed: %1$s</string>
+
+    <!-- Reminders & Notifications -->
+    <string name="reminders_title">Reminders</string>
+    <string name="reminders_subtitle">Synced with Bengali Panjika &amp; Open-Meteo rain forecasts</string>
+    <string name="reminders_add_cd">Add reminder</string>
+    <string name="reminders_delete_cd">Delete reminder</string>
+    <string name="reminders_notif_perm_title">Notification permission needed</string>
+    <string name="reminders_notif_perm_body">Allow notifications so SkyPlan can alert you with scheduled reminders and rain forecasts.</string>
+    <string name="reminders_enable_notif_btn">Enable Notifications</string>
+    <string name="reminders_exact_perm_title">Exact alarms disabled</string>
+    <string name="reminders_exact_perm_body">Allow exact alarms in system settings for on-the-minute reminders.</string>
+    <string name="reminders_allow_exact_btn">Allow Exact Alarms</string>
+    <string name="filter_upcoming">Upcoming</string>
+    <string name="filter_today">Today</string>
+    <string name="filter_completed">Completed</string>
+    <string name="filter_all">All</string>
+    <string name="cat_personal">Personal</string>
+    <string name="cat_outdoor">Outdoor &amp; Travel</string>
+    <string name="cat_cultural">Puja &amp; Cultural</string>
+    <string name="cat_work">Work</string>
+    <string name="cat_health">Health</string>
+    <string name="snooze_10m">+10m</string>
+    <string name="snooze_15m">+15m</string>
+    <string name="snooze_1h">+1h</string>
+    <string name="snooze_tomorrow_8am">Tomorrow 8 AM</string>
+    <string name="reminders_empty_today">No reminders scheduled for today</string>
+    <string name="reminders_empty_completed">No completed reminders yet</string>
+    <string name="reminders_empty_upcoming">No upcoming reminders</string>
+    <string name="reminders_empty_sub">Tap below to schedule a reminder with Bengali date &amp; rain alerts.</string>
+    <string name="reminders_create_btn">Create Reminder</string>
+    <string name="reminders_rain_conflict_fmt">Rain conflict: %1$s</string>
+    <string name="reminders_weather_forecast_cd">Weather forecast</string>
+    <string name="reminders_rain_alert_cd">Rain alert</string>
+
+    <!-- Reminder Editor -->
+    <string name="editor_new_title">New Reminder</string>
+    <string name="editor_edit_title">Edit Reminder</string>
+    <string name="editor_title_label">Reminder title</string>
+    <string name="editor_title_hint">e.g., Morning walk, Durga Puja shopping, Doctor visit</string>
+    <string name="editor_notes_label">Notes (optional)</string>
+    <string name="editor_category_label">Category</string>
+    <string name="editor_rain_conflict_title">Weather conflict for outdoor plan</string>
+    <string name="editor_rain_forecast_title_fmt">Rain forecast (%1$s)</string>
+    <string name="editor_weather_outlook_title_fmt">Weather outlook (%1$s)</string>
+    <string name="editor_save_btn">Save Reminder</string>
+    <string name="editor_update_btn">Update</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">SkyPlan Reminders</string>
+    <string name="notif_channel_desc">Scheduled calendar and weather-aware daily reminders</string>
+    <string name="notif_action_done">Mark Done</string>
+    <string name="notif_action_snooze_15m">Snooze +15m</string>
+    <string name="notif_action_snooze_1h">Snooze +1h</string>
+
+    <!-- Home Screen Widgets & Config -->
+    <string name="widget_kind_weather">Weather &amp; Rain Widget</string>
+    <string name="widget_kind_clock">Bengali-English Date &amp; Clock</string>
+    <string name="widget_kind_reminders">Reminders &amp; Rain Alert</string>
+    <string name="widget_kind_quick_set">Quick Schedule Widget</string>
+    <string name="widget_weather_name">SkyPlan Weather</string>
+    <string name="widget_tap_load_weather">Tap to load live Open-Meteo weather</string>
+    <string name="widget_perm_needed_tap">Location permission or city needed · Tap to set</string>
+    <string name="widget_sync">Sync</string>
+    <string name="widget_customize_cd">Customize widget</string>
+    <string name="widget_feels_fmt">Feels %1$s</string>
+    <string name="widget_rain_pct_fmt">Rain %1$d%%</string>
+    <string name="widget_rain_mm_fmt">Rain %1$d%% (%2$.1fmm)</string>
+    <string name="widget_high_low_fmt">H:%1$s L:%2$s</string>
+    <string name="widget_open_meteo_live">Open-Meteo Live Forecast</string>
+    <string name="widget_no_reminders">No upcoming reminders</string>
+    <string name="widget_tap_schedule_rain">Tap to schedule with rain alerts</string>
+    <string name="widget_quick_schedule">Quick Schedule</string>
+    <string name="widget_no_reminders_tap_below">No upcoming reminders · Tap a time below</string>
+    <string name="widget_complete_cd">Complete reminder</string>
+    <string name="widget_customize_title">Customize Widget</string>
+    <string name="widget_appearance_title">Widget Appearance</string>
+    <string name="widget_temp_unit_title">Temperature Unit</string>
+    <string name="widget_numerals_title">Numerals</string>
+    <string name="widget_apply_btn">Apply Widget</string>
+    <string name="widget_theme_auto">Auto (System)</string>
+    <string name="widget_theme_light">Light</string>
+    <string name="widget_theme_dark">Dark</string>
+    <string name="widget_theme_tinted">Warm Terracotta</string>
+    <string name="widget_override_app">App Setting</string>
+    <string name="widget_override_c">Celsius (°C)</string>
+    <string name="widget_override_f">Fahrenheit (°F)</string>
+    <string name="widget_override_regional">Regional (১/१)</string>
+    <string name="widget_override_english">English (1, 2)</string>
+    <string name="widget_cfg_feels_like">Show feels-like temperature</string>
+    <string name="widget_cfg_rain_forecast">Show rain probability &amp; outlook</string>
+    <string name="widget_cfg_wind_sun">Show wind &amp; sunrise/sunset</string>
+    <string name="widget_cfg_coords">Show active coordinates &amp; GPS source</string>
+    <string name="widget_cfg_live_clock">Show live clock</string>
+    <string name="widget_cfg_bengali_date">Show Indian Bengali date &amp; year</string>
+    <string name="widget_cfg_season">Show Bengali season (Ritu) &amp; weekday</string>
+    <string name="widget_cfg_gregorian_date">Show Gregorian (English) date</string>
+    <string name="widget_cfg_rain_badge">Show rain alert badge on reminders</string>
+    <string name="widget_cfg_bengali_header">Show Bengali date in header</string>
+    <string name="widget_cfg_live_temp">Show live temperature &amp; city</string>
+
+    <!-- Dual Calendar Mode Selection & Deep Customization -->
+    <string name="cal_chooser_title">Choose Calendar View</string>
+    <string name="cal_chooser_subtitle">Select how Indian Bengali and English calendars appear.</string>
+    <string name="cal_focus_combined">Combined Bengali + English</string>
+    <string name="cal_focus_combined_desc">Show Indian Bengali Panjika and Gregorian dates side by side</string>
+    <string name="cal_focus_bengali">Indian Bengali Calendar</string>
+    <string name="cal_focus_bengali_desc">Highlight Bengali date, month, Bangabda, Ritu &amp; Tithi first</string>
+    <string name="cal_focus_english">English / Gregorian Calendar</string>
+    <string name="cal_focus_english_desc">Highlight Gregorian month &amp; date first with Bengali context</string>
+    <string name="cal_chooser_open_btn">Open Calendar</string>
+
+    <string name="cal_layout_week">Week Strip</string>
+    <string name="cal_layout_agenda">Agenda &amp; Pujas</string>
+    <string name="cal_customize_title">Customize Calendar</string>
+    <string name="cal_customize_cd">Customize calendar layers and style</string>
+    <string name="cal_primary_focus_label">Primary Calendar Prominence</string>
+    <string name="cal_layout_label">Calendar Layout</string>
+    <string name="cal_highlight_style_label">Today &amp; Highlight Style</string>
+    <string name="cal_highlight_terracotta">Terracotta</string>
+    <string name="cal_highlight_saffron">Marigold Saffron</string>
+    <string name="cal_highlight_teal">Monsoon Teal</string>
+    <string name="cal_highlight_indigo">Midnight Indigo</string>
+    <string name="cal_visibility_layers_label">Visible Calendar Layers</string>
+    <string name="cal_toggle_bengali_details">Bengali date, month, Ritu &amp; Tithi</string>
+    <string name="cal_toggle_gregorian_dates">English / Gregorian dates</string>
+    <string name="cal_toggle_pujas_festivals">Pujas, festivals &amp; Sankranti</string>
+    <string name="cal_toggle_user_events">User reminders &amp; custom events</string>
+    <string name="cal_toggle_weather_rain">Weather &amp; rain indicators</string>
+    <string name="cal_agenda_upcoming_title">Upcoming Pujas, Festivals &amp; Reminders</string>
+    <string name="cal_agenda_no_items">No upcoming pujas, festivals, or reminders in this window.</string>
+    <string name="cal_puja_badge">Puja &amp; Festival</string>
+    <string name="cal_sankranti_badge">Sankranti</string>
+    <string name="cal_holiday_badge">Holiday</string>
+    <string name="cal_custom_badge">Custom Event</string>
+    <string name="cal_hidden_layer_note">Layer hidden in Calendar customization</string>
+    <string name="cal_legend_today">Today</string>
+
+    <!-- Dedicated Dual Calendar Widgets -->
+    <string name="widget_kind_calendar_grid">Bengali + English Grid Calendar</string>
+    <string name="widget_kind_calendar_agenda">Bengali + English Pujas &amp; Agenda</string>
+    <string name="widget_cal_switch_mode">Select View</string>
+    <string name="widget_cal_no_festivals_soon">No upcoming pujas or reminders</string>
+    <string name="widget_cal_today_tag">Today</string>
+    <string name="widget_cal_upcoming_pujas">Upcoming Pujas &amp; Key Dates</string>
+    <string name="widget_cfg_show_tithi">Show Tithi &amp; Ritu season</string>
+    <string name="widget_cfg_show_festivals">Show pujas, festivals &amp; Sankranti</string>
+    <string name="widget_cfg_show_reminders">Show upcoming day reminders</string>
+    <string name="widget_cfg_highlight_style">Today Highlight Accent</string>
+
+    <!-- Design System Reusable UI Primitives -->
+    <string name="ds_loading_default">Loading…</string>
+    <string name="ds_empty_title_default">Nothing here yet</string>
+    <string name="ds_empty_message_default">Check back later or add a new item.</string>
+    <string name="ds_error_title_default">Something went wrong</string>
+    <string name="ds_error_message_default">Please try again in a moment.</string>
+    <string name="ds_action_retry">Try Again</string>
+    <string name="ds_action_dismiss">Dismiss</string>
+    <string name="ds_cd_navigate_back">Navigate back</string>
+    <string name="ds_cd_close">Close</string>
+    <string name="ds_cd_status_info">Information</string>
+    <string name="ds_cd_status_success">Success</string>
+    <string name="ds_cd_status_warning">Warning</string>
+    <string name="ds_cd_status_error">Error</string>
+    <string name="ds_cd_empty_state">Empty state</string>
+</resources>

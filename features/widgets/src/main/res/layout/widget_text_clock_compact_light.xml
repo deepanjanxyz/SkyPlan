@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextClock xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_text_clock_compact_light"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:format12Hour="h:mm a"
+    android:format24Hour="HH:mm"
+    android:textColor="#1F1B16"
+    android:textSize="22sp"
+    android:textStyle="bold" />

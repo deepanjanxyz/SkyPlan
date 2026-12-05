@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">स्काईप्लान</string>
+    <string name="nav_today">आज</string>
+    <string name="nav_calendar">पंचांग</string>
+    <string name="nav_reminders">रिमाइंडर</string>
+    <string name="nav_weather">मौसम</string>
+</resources>
