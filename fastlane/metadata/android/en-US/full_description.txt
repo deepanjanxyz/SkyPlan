@@ -1,0 +1,47 @@
+SkyPlan is a Bengali-first daily companion: the Bengali panjika, the day's weather, and your reminders, together in one calm app.
+
+BENGALI CALENDAR
+• Bengali date for every day, shown beside the English date
+• Festivals, pujas and holidays from a built-in Bengali festival catalogue
+• Sunrise and sunset for your location, worked out on the device
+• A dual calendar view — Bengali and English side by side
+• Open any day to see its Bengali date, its festival and your reminders
+
+WEATHER
+• Live local forecast from Open-Meteo, for your own coordinates
+• Hour by hour through the next 24 hours, plus a seven-day outlook
+• Rain outlook that your reminders can use, so you know before you go out
+• The last forecast is kept on the device, so the screen is never empty
+
+REMINDERS
+• Quiet reminders that arrive on time, with exact alarms
+• Attach a reminder to a Bengali date and see it in the calendar
+• Rain warnings on the days you care about
+• Reminders survive a reboot and battery optimisation
+• Back up and restore your reminders to a file whenever you like
+
+HOME-SCREEN WIDGETS
+Six widgets, in the app's own design:
+• Weather — temperature, feels-like, rain outlook and place
+• Clock & Bengali Date — a live clock beside both calendars
+• Reminders — what's coming, with quick complete and add
+• Quick Schedule — the date, the weather and a one-tap time slot
+• Calendar Grid — a Bengali and Gregorian month grid
+• Pujas & Agenda — today's festivals and what comes next
+
+DESIGNED FOR BENGALI READERS
+• Bengali, Hindi and English throughout
+• Bengali numerals where they belong
+• Light, dark, high-contrast and tinted themes
+• Made for small phones as well as large screens
+
+PRIVATE BY DEFAULT
+• No account, no sign-in
+• No analytics, no advertising, no trackers
+• Reminders and saved places stay on your device
+• Weather is fetched anonymously from Open-Meteo, without an API key
+
+OPEN SOURCE
+SkyPlan is free software under the GNU General Public License v3.0. The source is at github.com/deepanjanxyz/Weather
+
+This is an alpha release. The features work, but you may meet rough edges in layout on unusual screen sizes. Please report anything odd.

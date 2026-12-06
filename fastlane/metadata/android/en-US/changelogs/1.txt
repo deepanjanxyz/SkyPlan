@@ -1,0 +1,9 @@
+First alpha of SkyPlan.
+
+• Bengali panjika with festivals, sunrise and sunset
+• Live weather from Open-Meteo, hourly and seven-day
+• Reminders with a rain outlook, tied to Bengali dates
+• Six home-screen widgets
+• Bengali, Hindi and English
+
+This is an alpha: the features work, but layout may still be rough on unusual screen sizes. Reports are welcome.
