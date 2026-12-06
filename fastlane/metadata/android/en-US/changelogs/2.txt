@@ -1,0 +1,5 @@
+Second alpha of SkyPlan.
+
+• Rebuilt on newer AndroidX, Kotlin, Room, Glance and Gradle releases
+• Now compiled against Android API 37.2, which the new libraries require
+• No feature changes: this release is groundwork for the next alpha

@@ -6,7 +6,7 @@ plugins {
 
 android {
   namespace = "com.deepanjanxyz.skyplan.features.widgets"
-  compileSdk = 37
+  compileSdk { version = release(37) { minorApiLevel = 2 } }
 
   defaultConfig {
     minSdk = 24
