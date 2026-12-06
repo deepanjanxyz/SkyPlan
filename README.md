@@ -1,69 +1,76 @@
 # SkyPlan
 
-A Bengali-first daily companion for Android: the Bengali panjika, the day's weather
-and your reminders, in one app.
+A Bengali-first daily companion for Android. The Bengali panjika, the day's weather
+and your reminders, together in one app.
 
-> **Status: alpha.** Everything below works, but layout is still being tightened on
-> unusual screen sizes. Releases are published automatically; see [Releases](../../releases).
+> **Status: alpha.** Every feature below works. Layout is still being tightened on
+> unusual screen sizes, so you may meet rough edges.
 
-## What it does
+## The Bengali calendar
 
-| | |
+- The Bengali date for every day, shown beside the English date.
+- Festivals, pujas and holidays from a built-in Bengali festival catalogue.
+- Sunrise and sunset for your location, worked out on the device itself.
+- A dual calendar view: Bengali and English side by side.
+- Open any day to see its Bengali date, its festival, and your reminders for that day.
+- Choose how the Indian Bengali and English calendars appear.
+
+## Weather
+
+- Live local forecast from [Open-Meteo](https://open-meteo.com/), for your own coordinates.
+- Hour by hour through the next 24 hours.
+- A seven-day outlook with daily highs, lows and rain.
+- Rain outlook that your reminders can use, so you know before you go out.
+- The last forecast is kept on the device, so the screen is never empty.
+
+## Reminders
+
+- Quiet reminders that arrive on time, with exact alarms.
+- Attach a reminder to a Bengali date and see it in the calendar.
+- Rain warnings on the days you care about.
+- Reminders survive a reboot and battery optimisation.
+- Back up and restore your reminders to a file whenever you like.
+
+## Home-screen widgets
+
+Six widgets, all in the app's own design:
+
+| Widget | What it shows |
 | :--- | :--- |
-| **Bengali calendar** | Bengali date beside the English one, festival and puja catalogue, sunrise and sunset computed on device |
-| **Weather** | Live local forecast from [Open-Meteo](https://open-meteo.com/) — hourly for 24 hours and a seven-day outlook |
-| **Reminders** | Timed reminders with exact alarms, tied to Bengali dates, with a rain outlook |
-| **Widgets** | Six home-screen widgets: weather, clock and date, reminders, quick schedule, calendar grid, pujas and agenda |
-| **Languages** | Bengali, Hindi and English |
+| **Weather** | Temperature, feels-like, rain outlook and place |
+| **Clock & Bengali Date** | A live clock beside both calendars |
+| **Reminders** | What's coming, with quick complete and add |
+| **Quick Schedule** | The date, the weather and a one-tap time slot |
+| **Calendar Grid** | A Bengali and Gregorian month grid |
+| **Pujas & Agenda** | Today's festivals and what comes next |
 
-No account, no analytics, no advertising. Weather is fetched anonymously; reminders and
-saved places stay on the device.
+## Languages and themes
 
-## Screenshots
+- Bengali, Hindi and English throughout.
+- Bengali numerals where they belong.
+- Light, dark, high-contrast and tinted themes.
+- Made for small phones as well as large screens.
 
-Screenshots live in `fastlane/metadata/android/en-US/images/phoneScreenshots/` and are
-uploaded to the Play listing from there.
+## Privacy
 
-## Building
+- No account and no sign-in.
+- No analytics, no advertising, no trackers.
+- Reminders and saved places stay on your device.
+- Weather is fetched anonymously from Open-Meteo, without an API key.
+- Location is used only to place the forecast, and only when you allow it.
 
-Requires JDK 17 or newer and the Android SDK (compileSdk 37).
+## Permissions, and why
 
-```bash
-./gradlew assembleDebug      # debug build
-./gradlew assembleRelease    # release build, signed when the signing values are present
-./gradlew test               # unit tests
-```
-
-Release signing is read from the environment, so no keystore is ever committed:
-
-| Variable | Purpose |
+| Permission | Used for |
 | :--- | :--- |
-| `KEYSTORE_PATH` | path to the PKCS12 keystore |
-| `SIGNING_STORE_PASSWORD` | keystore password |
-| `SIGNING_KEY_ALIAS` | key alias inside the keystore |
-| `SIGNING_KEY_PASSWORD` | key password |
-
-Without them the release build is simply unsigned, which is fine for local work.
-
-## Project layout
-
-```
-app/                 application module, navigation, theme
-core/calendar        Bengali calendar engine, festivals, solar times
-core/designsystem    theme tokens, palette, typography, shared components
-core/localization    Bengali, Hindi and English strings, Bengali numerals
-core/location        location tracking
-core/reminders       Room storage, scheduling, notifications, backup
-core/weather         Open-Meteo client, Room cache, preferences
-features/…           today, calendar, reminders, weather, widgets
-```
-
-## Releasing
-
-Merges to `main` that touch shipping files must carry a higher `versionCode` and a
-SemVer `versionName`. The `Auto Release` workflow then builds, signs, verifies and
-publishes the APK with checksums. Version guards run on pull requests.
+| Location (approximate and precise) | The forecast for where you are |
+| Internet and network state | Fetching the weather |
+| Notifications | Reminders and rain warnings |
+| Exact alarms | Delivering a reminder on time |
+| Receive boot completed | Restoring your reminders after a restart |
 
 ## Licence
 
-GNU General Public License v3.0 — see [LICENSE](LICENSE).
+SkyPlan is free software under the GNU General Public License v3.0. See [LICENSE](LICENSE).
+
+Weather data by [Open-Meteo](https://open-meteo.com/), licensed CC BY 4.0.
