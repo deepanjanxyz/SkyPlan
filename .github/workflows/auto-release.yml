@@ -377,6 +377,29 @@ jobs:
           echo "Keystore verified: PKCS12, alias '$SIGNING_KEY_ALIAS' present."
           ./mill app.androidApk
 
+          # Mill emits an unsigned APK, so align and sign it here with the upload
+          # key, the way Gradle's signingConfig used to. This has to happen before
+          # the decoded keystore is shredded below.
+          mkdir -p release-apk
+          src=$(find out/app -name '*.apk' -print -quit || true)
+          if [ -z "$src" ]; then
+            echo "\U0001F534 Mill produced no APK."
+            exit 1
+          fi
+          echo "Mill APK: $src"
+          build_tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n1)
+          "$build_tools/zipalign" -f -p 4 "$src" release-apk/aligned.apk
+          "$build_tools/apksigner" sign \
+            --ks "$KEYSTORE_PATH" \
+            --ks-type PKCS12 \
+            --ks-pass "pass:$SIGNING_STORE_PASSWORD" \
+            --ks-key-alias "${SIGNING_KEY_ALIAS:-upload}" \
+            --key-pass "pass:${SIGNING_KEY_PASSWORD:-$SIGNING_STORE_PASSWORD}" \
+            --out release-apk/app-release.apk \
+            release-apk/aligned.apk
+          rm -f release-apk/aligned.apk
+          ls -l release-apk/*.apk
+
       - name: Delete the decoded keystore
         if: always()
         run: |
@@ -399,30 +422,9 @@ jobs:
           SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
           SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
         run: |
-          # Mill writes the APK into its own out/ tree; copy it to a stable
-          # directory so the naming, checksum and upload steps share one path.
+          # The APK was aligned and signed right after the Mill build, while the
+          # keystore still existed; this step only renames it.
           out="release-apk"
-          mkdir -p "$out"
-          src=$(find out/app -name '*.apk' -print -quit || true)
-          if [ -z "$src" ]; then
-            echo "\U0001F534 Mill produced no APK."
-            exit 1
-          fi
-          echo "Mill APK: $src"
-
-          # Mill produces an unsigned APK, so align and sign it here with the
-          # upload key that Gradle used to apply through its signingConfig.
-          build_tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n1)
-          "$build_tools/zipalign" -f -p 4 "$src" "$out/aligned.apk"
-          "$build_tools/apksigner" sign \
-            --ks "$KEYSTORE_PATH" \
-            --ks-type PKCS12 \
-            --ks-pass "pass:$SIGNING_STORE_PASSWORD" \
-            --ks-key-alias "${SIGNING_KEY_ALIAS:-upload}" \
-            --key-pass "pass:${SIGNING_KEY_PASSWORD:-$SIGNING_STORE_PASSWORD}" \
-            --out "$out/app-release.apk" \
-            "$out/aligned.apk"
-          rm -f "$out/aligned.apk"
           shopt -s nullglob
           apks=("$out"/*.apk)
           if [ "${#apks[@]}" -eq 0 ]; then
