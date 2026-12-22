@@ -73,6 +73,10 @@ trait SkyPlanAndroidModule extends AndroidKotlinModule {
   def junitDeps = Seq(mvn"junit:junit:${Versions.junit}")
 
   object test extends AndroidKotlinTestModule, TestModule.Junit4 {
+    // Test modules are separate modules in Mill, so the version pinning has to
+    // be repeated here or coursier reports the same conflicts again.
+    def depManagement = SkyPlanAndroidModule.this.depManagement
+
     def mvnDeps = super.mvnDeps() ++ Seq(
       mvn"junit:junit:${Versions.junit}",
       mvn"org.jetbrains.kotlinx:kotlinx-coroutines-test:${Versions.coroutinesTest}"
@@ -371,6 +375,8 @@ object app extends AndroidAppKotlinModule {
 
   object test extends AndroidAppKotlinTests, TestModule.Junit4 {
     def androidIncludeAndroidResources = true
+
+    def depManagement = app.depManagement
 
     def mvnDeps = super.mvnDeps() ++ Seq(
       mvn"junit:junit:${Versions.junit}",
