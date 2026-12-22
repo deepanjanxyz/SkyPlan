@@ -82,6 +82,10 @@ trait SkyPlanAndroidModule extends AndroidKotlinModule {
   def junitDeps = Seq(mvn"junit:junit:${Versions.junit}")
 
   object test extends AndroidKotlinTestModule, TestModule.Junit4 {
+    // Matches Gradle's testOptions.unitTests.isIncludeAndroidResources: tests that
+    // touch R.* need the generated resources on the classpath.
+    def androidIncludeAndroidResources = true
+
     // Test modules are separate modules in Mill, so the version pinning has to
     // be repeated here or coursier reports the same conflicts again.
     def depManagement = SkyPlanAndroidModule.this.depManagement
