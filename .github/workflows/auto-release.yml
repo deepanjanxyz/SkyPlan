@@ -396,7 +396,17 @@ jobs:
           VERSION_CODE: ${{ steps.version.outputs.version_code }}
           APK_NAME_PATTERN: ${{ vars.APK_NAME_PATTERN }}
         run: |
-          out="app/build/outputs/apk/release"
+          # Mill writes the APK into its own out/ tree; copy it to a stable
+          # directory so the naming, checksum and upload steps share one path.
+          out="release-apk"
+          mkdir -p "$out"
+          src=$(find out/app -name '*.apk' -print -quit || true)
+          if [ -z "$src" ]; then
+            echo "\U0001F534 Mill produced no APK."
+            exit 1
+          fi
+          echo "Mill APK: $src"
+          cp "$src" "$out/app-release.apk"
           shopt -s nullglob
           apks=("$out"/*.apk)
           if [ "${#apks[@]}" -eq 0 ]; then
@@ -450,7 +460,7 @@ jobs:
           fi
 
           shopt -s nullglob
-          apks=(app/build/outputs/apk/release/*.apk)
+          apks=(release-apk/*.apk)
           if [ "${#apks[@]}" -eq 0 ]; then
             echo "🔴 No APK found to verify."
             exit 1
@@ -480,7 +490,7 @@ jobs:
 
       - name: Append SHA-256 checksums
         run: |
-          (cd app/build/outputs/apk/release && sha256sum ./*.apk) > /tmp/SHA256SUMS
+          (cd release-apk && sha256sum ./*.apk) > /tmp/SHA256SUMS
           {
             echo ""
             echo "### SHA-256 checksums"
@@ -531,7 +541,7 @@ jobs:
             flags+=(--prerelease)
           fi
           gh release create "v${VERSION}" \
-            app/build/outputs/apk/release/*.apk \
+            release-apk/*.apk \
             /tmp/SHA256SUMS \
             --target "$TARGET_SHA" \
             --title "v${VERSION}" \

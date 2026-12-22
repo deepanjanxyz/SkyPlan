@@ -1,0 +1,5 @@
+Fifth alpha of SkyPlan.
+
+• Release pipeline now reads the APK from Mill instead of Gradle
+• Gradle remains fully removed: Mill is the only build system
+• No feature changes: this release is groundwork for the next alpha
