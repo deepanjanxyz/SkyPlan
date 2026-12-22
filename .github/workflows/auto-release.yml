@@ -395,6 +395,9 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
           VERSION_CODE: ${{ steps.version.outputs.version_code }}
           APK_NAME_PATTERN: ${{ vars.APK_NAME_PATTERN }}
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
         run: |
           # Mill writes the APK into its own out/ tree; copy it to a stable
           # directory so the naming, checksum and upload steps share one path.
@@ -406,7 +409,20 @@ jobs:
             exit 1
           fi
           echo "Mill APK: $src"
-          cp "$src" "$out/app-release.apk"
+
+          # Mill produces an unsigned APK, so align and sign it here with the
+          # upload key that Gradle used to apply through its signingConfig.
+          build_tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n1)
+          "$build_tools/zipalign" -f -p 4 "$src" "$out/aligned.apk"
+          "$build_tools/apksigner" sign \
+            --ks "$KEYSTORE_PATH" \
+            --ks-type PKCS12 \
+            --ks-pass "pass:$SIGNING_STORE_PASSWORD" \
+            --ks-key-alias "${SIGNING_KEY_ALIAS:-upload}" \
+            --key-pass "pass:${SIGNING_KEY_PASSWORD:-$SIGNING_STORE_PASSWORD}" \
+            --out "$out/app-release.apk" \
+            "$out/aligned.apk"
+          rm -f "$out/aligned.apk"
           shopt -s nullglob
           apks=("$out"/*.apk)
           if [ "${#apks[@]}" -eq 0 ]; then
