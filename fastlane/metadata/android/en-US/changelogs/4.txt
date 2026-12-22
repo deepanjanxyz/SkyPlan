@@ -1,0 +1,5 @@
+Fourth alpha of SkyPlan.
+
+• Gradle removed completely: Mill is now the only build system
+• Release, PR-check and version-guard workflows all run on Mill
+• No feature changes: this release is groundwork for the next alpha
