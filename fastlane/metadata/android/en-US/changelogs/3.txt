@@ -1,0 +1,5 @@
+Third alpha of SkyPlan.
+
+• Build system migrated from Gradle to Mill, with an Android SDK 37.2 toolchain
+• CI now builds, tests and packages the app with Mill
+• No feature changes: this release is groundwork for the next alpha

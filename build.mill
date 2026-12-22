@@ -18,8 +18,8 @@ object Versions {
 
   val composeBom = "2026.12.00"
 
-  val versionCode = 2
-  val versionName = "1.0.0-alpha2"
+  val versionCode = 3
+  val versionName = "1.0.0-alpha3"
 
   val coreKtx = "1.19.1"
   val coroutines = "1.11.0"
