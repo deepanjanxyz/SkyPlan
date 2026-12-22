@@ -1,0 +1,412 @@
+//| mill-jvm-version: 21
+
+package build
+
+import mill.*, androidlib.*, kotlinlib.*
+import kotlinlib.ksp.KspModule
+
+/** Single source of truth for versions, mirroring gradle/libs.versions.toml. */
+object Versions {
+  val kotlin = "2.5.0"
+  val ksp = "2.3.15"
+  val kspJvmTarget = "11"
+
+  val compileSdk = 37
+  val minSdk = 24
+  val targetSdk = 36
+  val buildTools = "37.0.0"
+
+  val composeBom = "2026.12.00"
+
+  val versionCode = 3
+  val versionName = "1.0.0-alpha3"
+
+  val coreKtx = "1.19.1"
+  val coroutines = "1.11.0"
+  val coroutinesTest = "1.11.0"
+  val lifecycle = "2.11.1"
+  val activityCompose = "1.13.0"
+  val navigationCompose = "2.10.2"
+  val room = "2.8.5"
+  val work = "2.12.0"
+  val serializationJson = "1.13.0"
+  val datastore = "1.3.0"
+  val okhttp = "5.5.1"
+  val retrofit = "3.0.0"
+  val moshi = "1.15.2"
+  val glance = "1.2.0"
+  val junit = "4.13.2"
+  val androidxJunit = "1.3.0"
+  val robolectric = "4.18.1"
+}
+
+object androidSdkModule0 extends AndroidSdkModule {
+  def buildToolsVersion = Versions.buildTools
+}
+
+/** Settings every Android library module in this project shares. */
+trait SkyPlanAndroidModule extends AndroidKotlinModule {
+  def androidSdkModule = mill.api.ModuleRef(androidSdkModule0)
+  def androidCompileSdk = Versions.compileSdk
+  def androidMinSdk = Versions.minSdk
+  def androidTargetSdk = Versions.targetSdk
+  def kotlinVersion = Versions.kotlin
+
+  def javacOptions = Seq("-source", "11", "-target", "11")
+  override def kotlincOptions = super.kotlincOptions() ++ Seq("-jvm-target", "11")
+
+  def bomMvnDeps = Seq(mvn"androidx.compose:compose-bom:${Versions.composeBom}")
+
+  // Gradle resolves version clashes by taking the newest; coursier reports them
+  // as conflicts, so the versions are pinned here explicitly.
+  def depManagement = Seq(
+    mvn"androidx.core:core:${Versions.coreKtx}",
+    mvn"androidx.core:core-ktx:${Versions.coreKtx}",
+    mvn"androidx.arch.core:core-common:2.2.0",
+    mvn"androidx.arch.core:core-runtime:2.2.0",
+    mvn"androidx.activity:activity:${Versions.activityCompose}",
+    mvn"androidx.activity:activity-ktx:${Versions.activityCompose}",
+    mvn"androidx.tracing:tracing:2.0.1",
+    mvn"androidx.tracing:tracing-ktx:2.0.1",
+    mvn"androidx.lifecycle:lifecycle-common:${Versions.lifecycle}",
+    mvn"androidx.lifecycle:lifecycle-runtime:${Versions.lifecycle}",
+    mvn"androidx.lifecycle:lifecycle-runtime-android:${Versions.lifecycle}",
+    mvn"androidx.lifecycle:lifecycle-runtime-compose:${Versions.lifecycle}",
+    mvn"androidx.lifecycle:lifecycle-viewmodel:${Versions.lifecycle}",
+    mvn"androidx.lifecycle:lifecycle-viewmodel-compose:${Versions.lifecycle}"
+  )
+
+  def kotlinSerializationPlugin =
+    Seq(mvn"org.jetbrains.kotlin:kotlin-serialization-compiler-plugin-embeddable:${Versions.kotlin}")
+
+  def junitDeps = Seq(mvn"junit:junit:${Versions.junit}")
+
+  object test extends AndroidKotlinTestModule, TestModule.Junit4 {
+    // Matches Gradle's testOptions.unitTests.isIncludeAndroidResources: tests that
+    // touch R.* need the generated resources on the classpath.
+    def androidIncludeAndroidResources = true
+
+    // Test modules are separate modules in Mill, so the version pinning has to
+    // be repeated here or coursier reports the same conflicts again.
+    def depManagement = SkyPlanAndroidModule.this.depManagement
+
+    def mvnDeps = super.mvnDeps() ++ Seq(
+      mvn"junit:junit:${Versions.junit}",
+      mvn"org.jetbrains.kotlinx:kotlinx-coroutines-test:${Versions.coroutinesTest}"
+    )
+  }
+}
+
+object core extends Module {
+
+  object localization extends SkyPlanAndroidModule {
+    def androidNamespace = "com.deepanjanxyz.skyplan.core.localization"
+
+    def mvnDeps = Seq(
+      mvn"androidx.core:core-ktx:${Versions.coreKtx}",
+      mvn"org.jetbrains.kotlinx:kotlinx-coroutines-android:${Versions.coroutines}",
+      mvn"org.jetbrains.kotlinx:kotlinx-coroutines-core:${Versions.coroutines}"
+    )
+  }
+
+  object calendar extends SkyPlanAndroidModule {
+    def androidNamespace = "com.deepanjanxyz.skyplan.core.calendar"
+
+    def moduleDeps = Seq(localization)
+
+    def mvnDeps = Seq(
+      mvn"androidx.core:core-ktx:${Versions.coreKtx}"
+    )
+  }
+
+  object location extends SkyPlanAndroidModule {
+    def androidNamespace = "com.deepanjanxyz.skyplan.core.location"
+
+    def mvnDeps = Seq(
+      mvn"androidx.core:core-ktx:${Versions.coreKtx}",
+      mvn"org.jetbrains.kotlinx:kotlinx-coroutines-android:${Versions.coroutines}",
+      mvn"org.jetbrains.kotlinx:kotlinx-coroutines-core:${Versions.coroutines}"
+    )
+  }
+
+  object designsystem extends SkyPlanAndroidModule {
+    def androidNamespace = "com.deepanjanxyz.skyplan.core.designsystem"
+
+    def androidEnableCompose = true
+
+    def moduleDeps = Seq(localization)
+
+    def mvnDeps = Seq(
+      mvn"androidx.compose.material:material-icons-core",
+      mvn"androidx.compose.material:material-icons-extended",
+      mvn"androidx.compose.material3:material3",
+      mvn"androidx.compose.ui:ui",
+      mvn"androidx.compose.ui:ui-graphics",
+      mvn"androidx.compose.ui:ui-tooling-preview",
+      mvn"androidx.core:core-ktx:${Versions.coreKtx}"
+    )
+  }
+
+  object weather extends SkyPlanAndroidModule with KspModule {
+    def androidNamespace = "com.deepanjanxyz.skyplan.core.weather"
+
+    override def kotlincPluginMvnDeps =
+      super.kotlincPluginMvnDeps() ++ kotlinSerializationPlugin
+
+    def kspVersion = Versions.ksp
+    def kspJvmTarget = Versions.kspJvmTarget
+
+    def kotlinSymbolProcessors = Seq(
+      mvn"androidx.room:room-compiler:${Versions.room}",
+      mvn"com.squareup.moshi:moshi-kotlin-codegen:${Versions.moshi}"
+    )
+
+    def moduleDeps = Seq(calendar, localization, location)
+
+    def mvnDeps = Seq(
+      mvn"androidx.core:core-ktx:${Versions.coreKtx}",
+      mvn"androidx.datastore:datastore-preferences:${Versions.datastore}",
+      mvn"androidx.room:room-runtime:${Versions.room}",
+      mvn"androidx.room:room-ktx:${Versions.room}",
+      mvn"org.jetbrains.kotlinx:kotlinx-coroutines-android:${Versions.coroutines}",
+      mvn"org.jetbrains.kotlinx:kotlinx-coroutines-core:${Versions.coroutines}",
+      mvn"org.jetbrains.kotlinx:kotlinx-serialization-json:${Versions.serializationJson}",
+      mvn"com.squareup.okhttp3:logging-interceptor:${Versions.okhttp}",
+      mvn"com.squareup.moshi:moshi-kotlin:${Versions.moshi}",
+      mvn"com.squareup.okhttp3:okhttp:${Versions.okhttp}",
+      mvn"com.squareup.retrofit2:retrofit:${Versions.retrofit}",
+      mvn"com.squareup.retrofit2:converter-moshi:${Versions.retrofit}"
+    )
+  }
+
+  object reminders extends SkyPlanAndroidModule with KspModule {
+    def androidNamespace = "com.deepanjanxyz.skyplan.core.reminders"
+
+    override def kotlincPluginMvnDeps =
+      super.kotlincPluginMvnDeps() ++ kotlinSerializationPlugin
+
+    def kspVersion = Versions.ksp
+    def kspJvmTarget = Versions.kspJvmTarget
+
+    def kotlinSymbolProcessors = Seq(
+      mvn"androidx.room:room-compiler:${Versions.room}"
+    )
+
+    def moduleDeps = Seq(calendar, localization, weather)
+
+    def mvnDeps = Seq(
+      mvn"androidx.core:core-ktx:${Versions.coreKtx}",
+      mvn"androidx.room:room-runtime:${Versions.room}",
+      mvn"androidx.room:room-ktx:${Versions.room}",
+      mvn"androidx.work:work-runtime-ktx:${Versions.work}",
+      mvn"org.jetbrains.kotlinx:kotlinx-coroutines-android:${Versions.coroutines}",
+      mvn"org.jetbrains.kotlinx:kotlinx-coroutines-core:${Versions.coroutines}",
+      mvn"org.jetbrains.kotlinx:kotlinx-serialization-json:${Versions.serializationJson}"
+    )
+  }
+}
+
+object features extends Module {
+
+  object calendar extends SkyPlanAndroidModule {
+    def androidNamespace = "com.deepanjanxyz.skyplan.features.calendar"
+
+    def androidEnableCompose = true
+
+    def moduleDeps = Seq(core.calendar, core.localization, core.reminders, core.weather)
+
+    def mvnDeps = Seq(
+      mvn"androidx.compose.material:material-icons-core",
+      mvn"androidx.compose.material:material-icons-extended",
+      mvn"androidx.compose.material3:material3",
+      mvn"androidx.compose.ui:ui",
+      mvn"androidx.compose.ui:ui-tooling-preview",
+      mvn"androidx.core:core-ktx:${Versions.coreKtx}",
+      mvn"androidx.lifecycle:lifecycle-runtime-compose:${Versions.lifecycle}",
+      mvn"androidx.lifecycle:lifecycle-viewmodel-compose:${Versions.lifecycle}",
+      mvn"org.jetbrains.kotlinx:kotlinx-coroutines-android:${Versions.coroutines}"
+    )
+  }
+
+  object reminders extends SkyPlanAndroidModule {
+    def androidNamespace = "com.deepanjanxyz.skyplan.features.reminders"
+
+    def androidEnableCompose = true
+
+    def moduleDeps = Seq(core.calendar, core.localization, core.reminders, core.weather)
+
+    def mvnDeps = Seq(
+      mvn"androidx.activity:activity-compose:${Versions.activityCompose}",
+      mvn"androidx.compose.material:material-icons-core",
+      mvn"androidx.compose.material:material-icons-extended",
+      mvn"androidx.compose.material3:material3",
+      mvn"androidx.compose.ui:ui",
+      mvn"androidx.compose.ui:ui-tooling-preview",
+      mvn"androidx.core:core-ktx:${Versions.coreKtx}",
+      mvn"androidx.lifecycle:lifecycle-runtime-compose:${Versions.lifecycle}",
+      mvn"androidx.lifecycle:lifecycle-viewmodel-compose:${Versions.lifecycle}",
+      mvn"org.jetbrains.kotlinx:kotlinx-coroutines-android:${Versions.coroutines}"
+    )
+  }
+
+  object weather extends SkyPlanAndroidModule {
+    def androidNamespace = "com.deepanjanxyz.skyplan.features.weather"
+
+    def androidEnableCompose = true
+
+    def moduleDeps = Seq(core.calendar, core.localization, core.location, core.weather)
+
+    def mvnDeps = Seq(
+      mvn"androidx.activity:activity-compose:${Versions.activityCompose}",
+      mvn"androidx.compose.material:material-icons-core",
+      mvn"androidx.compose.material:material-icons-extended",
+      mvn"androidx.compose.material3:material3",
+      mvn"androidx.compose.ui:ui",
+      mvn"androidx.compose.ui:ui-tooling-preview",
+      mvn"androidx.core:core-ktx:${Versions.coreKtx}",
+      mvn"androidx.lifecycle:lifecycle-runtime-compose:${Versions.lifecycle}",
+      mvn"androidx.lifecycle:lifecycle-viewmodel-compose:${Versions.lifecycle}",
+      mvn"org.jetbrains.kotlinx:kotlinx-coroutines-android:${Versions.coroutines}"
+    )
+  }
+
+  object today extends SkyPlanAndroidModule {
+    def androidNamespace = "com.deepanjanxyz.skyplan.features.today"
+
+    def androidEnableCompose = true
+
+    def moduleDeps = Seq(
+      core.calendar,
+      core.localization,
+      core.reminders,
+      core.weather,
+      features.weather
+    )
+
+    def mvnDeps = Seq(
+      mvn"androidx.compose.material:material-icons-core",
+      mvn"androidx.compose.material:material-icons-extended",
+      mvn"androidx.compose.material3:material3",
+      mvn"androidx.compose.ui:ui",
+      mvn"androidx.compose.ui:ui-tooling-preview",
+      mvn"androidx.core:core-ktx:${Versions.coreKtx}",
+      mvn"androidx.lifecycle:lifecycle-runtime-compose:${Versions.lifecycle}",
+      mvn"androidx.lifecycle:lifecycle-viewmodel-compose:${Versions.lifecycle}",
+      mvn"org.jetbrains.kotlinx:kotlinx-coroutines-android:${Versions.coroutines}"
+    )
+  }
+
+  object widgets extends SkyPlanAndroidModule {
+    def androidNamespace = "com.deepanjanxyz.skyplan.features.widgets"
+
+    def androidEnableCompose = true
+
+    override def kotlincPluginMvnDeps =
+      super.kotlincPluginMvnDeps() ++ kotlinSerializationPlugin
+
+    def moduleDeps =
+      Seq(core.calendar, core.localization, core.location, core.reminders, core.weather)
+
+    def mvnDeps = Seq(
+      mvn"androidx.activity:activity-compose:${Versions.activityCompose}",
+      mvn"androidx.compose.material:material-icons-core",
+      mvn"androidx.compose.material:material-icons-extended",
+      mvn"androidx.compose.material3:material3",
+      mvn"androidx.compose.ui:ui",
+      mvn"androidx.core:core-ktx:${Versions.coreKtx}",
+      mvn"androidx.glance:glance-appwidget:${Versions.glance}",
+      mvn"androidx.glance:glance-material3:${Versions.glance}",
+      mvn"androidx.work:work-runtime-ktx:${Versions.work}",
+      mvn"org.jetbrains.kotlinx:kotlinx-coroutines-android:${Versions.coroutines}",
+      mvn"org.jetbrains.kotlinx:kotlinx-coroutines-core:${Versions.coroutines}",
+      mvn"org.jetbrains.kotlinx:kotlinx-serialization-json:${Versions.serializationJson}"
+    )
+  }
+}
+
+object app extends AndroidAppKotlinModule {
+  def androidSdkModule = mill.api.ModuleRef(androidSdkModule0)
+  def androidCompileSdk = Versions.compileSdk
+  def androidMinSdk = Versions.minSdk
+  def androidTargetSdk = Versions.targetSdk
+  def kotlinVersion = Versions.kotlin
+
+  def javacOptions = Seq("-source", "11", "-target", "11")
+  override def kotlincOptions = super.kotlincOptions() ++ Seq("-jvm-target", "11")
+
+  def androidApplicationNamespace = "com.deepanjanxyz.skyplan"
+  def androidApplicationId = "com.deepanjanxyz.skyplan"
+
+  def androidEnableCompose = true
+
+  def bomMvnDeps = Seq(mvn"androidx.compose:compose-bom:${Versions.composeBom}")
+
+  def depManagement = Seq(
+    mvn"androidx.core:core:${Versions.coreKtx}",
+    mvn"androidx.core:core-ktx:${Versions.coreKtx}",
+    mvn"androidx.arch.core:core-common:2.2.0",
+    mvn"androidx.arch.core:core-runtime:2.2.0",
+    mvn"androidx.activity:activity:${Versions.activityCompose}",
+    mvn"androidx.activity:activity-ktx:${Versions.activityCompose}",
+    mvn"androidx.tracing:tracing:2.0.1",
+    mvn"androidx.tracing:tracing-ktx:2.0.1",
+    mvn"androidx.lifecycle:lifecycle-common:${Versions.lifecycle}",
+    mvn"androidx.lifecycle:lifecycle-runtime:${Versions.lifecycle}",
+    mvn"androidx.lifecycle:lifecycle-runtime-android:${Versions.lifecycle}",
+    mvn"androidx.lifecycle:lifecycle-runtime-compose:${Versions.lifecycle}",
+    mvn"androidx.lifecycle:lifecycle-runtime-ktx:${Versions.lifecycle}",
+    mvn"androidx.lifecycle:lifecycle-viewmodel:${Versions.lifecycle}",
+    mvn"androidx.lifecycle:lifecycle-viewmodel-compose:${Versions.lifecycle}"
+  )
+
+  override def kotlincPluginMvnDeps = super.kotlincPluginMvnDeps() ++
+    Seq(mvn"org.jetbrains.kotlin:kotlin-serialization-compiler-plugin-embeddable:${Versions.kotlin}")
+
+  def moduleDeps = Seq(
+    core.calendar,
+    core.designsystem,
+    core.localization,
+    core.location,
+    core.reminders,
+    core.weather,
+    features.today,
+    features.calendar,
+    features.reminders,
+    features.weather,
+    features.widgets
+  )
+
+  def mvnDeps = Seq(
+    mvn"androidx.activity:activity-compose:${Versions.activityCompose}",
+    mvn"androidx.compose.material:material-icons-core",
+    mvn"androidx.compose.material:material-icons-extended",
+    mvn"androidx.compose.material3:material3",
+    mvn"androidx.compose.ui:ui",
+    mvn"androidx.compose.ui:ui-graphics",
+    mvn"androidx.compose.ui:ui-tooling-preview",
+    mvn"androidx.core:core-ktx:${Versions.coreKtx}",
+    mvn"androidx.lifecycle:lifecycle-runtime-compose:${Versions.lifecycle}",
+    mvn"androidx.lifecycle:lifecycle-runtime-ktx:${Versions.lifecycle}",
+    mvn"androidx.lifecycle:lifecycle-viewmodel-compose:${Versions.lifecycle}",
+    mvn"androidx.navigation:navigation-compose:${Versions.navigationCompose}",
+    mvn"androidx.work:work-runtime-ktx:${Versions.work}",
+    mvn"org.jetbrains.kotlinx:kotlinx-coroutines-android:${Versions.coroutines}",
+    mvn"org.jetbrains.kotlinx:kotlinx-coroutines-core:${Versions.coroutines}",
+    mvn"org.jetbrains.kotlinx:kotlinx-serialization-json:${Versions.serializationJson}"
+  )
+
+  object test extends AndroidAppKotlinTests, TestModule.Junit4 {
+    def androidIncludeAndroidResources = true
+
+    def depManagement = app.depManagement
+
+    def mvnDeps = super.mvnDeps() ++ Seq(
+      mvn"junit:junit:${Versions.junit}",
+      mvn"androidx.test:core:1.7.0",
+      mvn"androidx.test.ext:junit:${Versions.androidxJunit}",
+      mvn"org.jetbrains.kotlinx:kotlinx-coroutines-test:${Versions.coroutinesTest}",
+      mvn"org.robolectric:robolectric:${Versions.robolectric}",
+      mvn"androidx.compose.ui:ui-test-junit4"
+    )
+  }
+}
