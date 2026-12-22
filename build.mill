@@ -52,6 +52,9 @@ trait SkyPlanAndroidModule extends AndroidKotlinModule {
   def androidTargetSdk = Versions.targetSdk
   def kotlinVersion = Versions.kotlin
 
+  def javacOptions = Seq("-source", "11", "-target", "11")
+  override def kotlincOptions = super.kotlincOptions() ++ Seq("-jvm-target", "11")
+
   def bomMvnDeps = Seq(mvn"androidx.compose:compose-bom:${Versions.composeBom}")
 
   // Gradle resolves version clashes by taking the newest; coursier reports them
@@ -319,6 +322,9 @@ object app extends AndroidAppKotlinModule {
   def androidMinSdk = Versions.minSdk
   def androidTargetSdk = Versions.targetSdk
   def kotlinVersion = Versions.kotlin
+
+  def javacOptions = Seq("-source", "11", "-target", "11")
+  override def kotlincOptions = super.kotlincOptions() ++ Seq("-jvm-target", "11")
 
   def androidApplicationNamespace = "com.deepanjanxyz.skyplan"
   def androidApplicationId = "com.deepanjanxyz.skyplan"
