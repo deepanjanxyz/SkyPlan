@@ -54,6 +54,19 @@ trait SkyPlanAndroidModule extends AndroidKotlinModule {
 
   def bomMvnDeps = Seq(mvn"androidx.compose:compose-bom:${Versions.composeBom}")
 
+  // Gradle resolves version clashes by taking the newest; coursier reports them
+  // as conflicts, so the versions are pinned here explicitly.
+  def depManagement = Seq(
+    mvn"androidx.core:core:${Versions.coreKtx}",
+    mvn"androidx.core:core-ktx:${Versions.coreKtx}",
+    mvn"androidx.lifecycle:lifecycle-common:${Versions.lifecycle}",
+    mvn"androidx.lifecycle:lifecycle-runtime:${Versions.lifecycle}",
+    mvn"androidx.lifecycle:lifecycle-runtime-android:${Versions.lifecycle}",
+    mvn"androidx.lifecycle:lifecycle-runtime-compose:${Versions.lifecycle}",
+    mvn"androidx.lifecycle:lifecycle-viewmodel:${Versions.lifecycle}",
+    mvn"androidx.lifecycle:lifecycle-viewmodel-compose:${Versions.lifecycle}"
+  )
+
   def kotlinSerializationPlugin =
     Seq(mvn"org.jetbrains.kotlin:kotlin-serialization-compiler-plugin-embeddable:${Versions.kotlin}")
 
@@ -307,6 +320,18 @@ object app extends AndroidAppKotlinModule {
   def androidEnableCompose = true
 
   def bomMvnDeps = Seq(mvn"androidx.compose:compose-bom:${Versions.composeBom}")
+
+  def depManagement = Seq(
+    mvn"androidx.core:core:${Versions.coreKtx}",
+    mvn"androidx.core:core-ktx:${Versions.coreKtx}",
+    mvn"androidx.lifecycle:lifecycle-common:${Versions.lifecycle}",
+    mvn"androidx.lifecycle:lifecycle-runtime:${Versions.lifecycle}",
+    mvn"androidx.lifecycle:lifecycle-runtime-android:${Versions.lifecycle}",
+    mvn"androidx.lifecycle:lifecycle-runtime-compose:${Versions.lifecycle}",
+    mvn"androidx.lifecycle:lifecycle-runtime-ktx:${Versions.lifecycle}",
+    mvn"androidx.lifecycle:lifecycle-viewmodel:${Versions.lifecycle}",
+    mvn"androidx.lifecycle:lifecycle-viewmodel-compose:${Versions.lifecycle}"
+  )
 
   override def kotlincPluginMvnDeps = super.kotlincPluginMvnDeps() ++
     Seq(mvn"org.jetbrains.kotlin:kotlin-serialization-compiler-plugin-embeddable:${Versions.kotlin}")
