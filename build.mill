@@ -59,6 +59,8 @@ trait SkyPlanAndroidModule extends AndroidKotlinModule {
   def depManagement = Seq(
     mvn"androidx.core:core:${Versions.coreKtx}",
     mvn"androidx.core:core-ktx:${Versions.coreKtx}",
+    mvn"androidx.arch.core:core-common:2.2.0",
+    mvn"androidx.arch.core:core-runtime:2.2.0",
     mvn"androidx.lifecycle:lifecycle-common:${Versions.lifecycle}",
     mvn"androidx.lifecycle:lifecycle-runtime:${Versions.lifecycle}",
     mvn"androidx.lifecycle:lifecycle-runtime-android:${Versions.lifecycle}",
@@ -328,6 +330,8 @@ object app extends AndroidAppKotlinModule {
   def depManagement = Seq(
     mvn"androidx.core:core:${Versions.coreKtx}",
     mvn"androidx.core:core-ktx:${Versions.coreKtx}",
+    mvn"androidx.arch.core:core-common:2.2.0",
+    mvn"androidx.arch.core:core-runtime:2.2.0",
     mvn"androidx.lifecycle:lifecycle-common:${Versions.lifecycle}",
     mvn"androidx.lifecycle:lifecycle-runtime:${Versions.lifecycle}",
     mvn"androidx.lifecycle:lifecycle-runtime-android:${Versions.lifecycle}",
