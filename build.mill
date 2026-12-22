@@ -1,5 +1,7 @@
 //| mill-jvm-version: 21
 
+// SkyPlan builds with Mill. Gradle has been removed from this repository.
+
 package build
 
 import mill.*, androidlib.*, kotlinlib.*
