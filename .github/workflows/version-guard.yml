@@ -96,11 +96,11 @@ jobs:
         run: |
           set -euo pipefail
 
-          pr_name=$(grep -oE 'versionName[[:space:]]*=[[:space:]]*"[^"]*"' app/build.gradle.kts | sed -E 's/.*"(.*)"/\1/' | head -n1 || true)
-          pr_code=$(grep -oE 'versionCode[[:space:]]*=[[:space:]]*[0-9]+' app/build.gradle.kts | grep -oE '[0-9]+' | head -n1 || true)
+          pr_name=$(grep -oE 'val versionName[[:space:]]*=[[:space:]]*"[^"]*"' build.mill | sed -E 's/.*"(.*)"/\1/' | head -n1 || true)
+          pr_code=$(grep -oE 'val versionCode[[:space:]]*=[[:space:]]*[0-9]+' build.mill | grep -oE '[0-9]+' | head -n1 || true)
 
           if [ -z "$pr_name" ] || [ -z "$pr_code" ]; then
-            echo "Could not read versionName/versionCode from app/build.gradle.kts."
+            echo "Could not read versionName/versionCode from build.mill."
             echo "bumped=false" >> "$GITHUB_OUTPUT"
             echo "reason=missing" >> "$GITHUB_OUTPUT"
             exit 0
@@ -116,7 +116,7 @@ jobs:
               | sed -nE 's/.*-([0-9]+)-[^-]+\.apk$/\1/p' | sort -n | tail -n1 || true)
             # Fall back to the versionCode committed at that tag.
             if [ -z "$latest_code" ]; then
-              latest_code=$(git show "$latest_tag:app/build.gradle.kts" 2>/dev/null \
+              latest_code=$(git show "$latest_tag:build.mill" 2>/dev/null \
                 | grep -oE 'versionCode[[:space:]]*=[[:space:]]*[0-9]+' | grep -oE '[0-9]+' | head -n1 || true)
             fi
           fi
@@ -184,14 +184,14 @@ jobs:
             [ -z "$num" ] && continue
             [ "$num" = "$PR" ] && continue
             if ! other=$(gh api --include \
-              "repos/${GITHUB_REPOSITORY}/contents/app/build.gradle.kts?ref=${oid}" \
+              "repos/${GITHUB_REPOSITORY}/contents/build.mill?ref=${oid}" \
               -H "Accept: application/vnd.github.raw"); then
               status=$(printf '%s\n' "$other" | awk '$1 ~ /^HTTP\/[0-9.]+$/ { print $2; exit }')
               if [ "$status" = "404" ]; then
-                # This pull request carries no app/build.gradle.kts, so there is nothing to compare.
+                # This pull request carries no build.mill, so there is nothing to compare.
                 continue
               fi
-              echo "::error::Could not read app/build.gradle.kts for open pull request #${num}."
+              echo "::error::Could not read build.mill for open pull request #${num}."
               exit 1
             fi
             other_code=$(printf '%s\n' "$other" \
@@ -241,7 +241,7 @@ jobs:
 
           case "${REASON:-}" in
             missing)
-              detail="Could not read \`versionCode\`/\`versionName\` from \`app/build.gradle.kts\`." ;;
+              detail="Could not read \`versionCode\`/\`versionName\` from \`build.mill\`." ;;
             code)
               detail="This pull request declares \`versionCode = ${PR_CODE:-?}\`, but the latest release \`${LATEST_TAG:-<none>}\` already uses \`versionCode ${LATEST_CODE:-?}\`." ;;
             name)
@@ -249,7 +249,7 @@ jobs:
             collision)
               detail="\`versionCode ${PR_CODE:-?}\` is also claimed by open pull request #${COLLISION_PR:-?}. Only one open pull request may use a given \`versionCode\`." ;;
             *)
-              detail="The version in \`app/build.gradle.kts\` does not satisfy the release rules." ;;
+              detail="The version in \`build.mill\` does not satisfy the release rules." ;;
           esac
 
           body=$(cat <<EOF
@@ -303,5 +303,5 @@ jobs:
       - name: Fail the check when the version was not bumped
         if: steps.scope.outputs.required == 'true' && steps.compare.outputs.bumped != 'true'
         run: |
-          echo "::error::app/build.gradle.kts must set a versionCode and versionName greater than the latest release, with a unique versionCode across open pull requests."
+          echo "::error::build.mill must set a versionCode and versionName greater than the latest release, with a unique versionCode across open pull requests."
           exit 1

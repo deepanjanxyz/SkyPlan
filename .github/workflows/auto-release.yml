@@ -69,18 +69,15 @@ jobs:
           distribution: 'temurin'
           java-version: '25'
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
-
       - name: Set up Android SDK tools and accept licenses
         uses: android-actions/setup-android@v4.0.4
         with:
           packages: ''
 
-      - name: Read the version from app/build.gradle.kts
+      - name: Read the version from build.mill
         id: version
         run: |
-          app_name=$(grep -oE 'rootProject.name[[:space:]]*=[[:space:]]*"[^"]*"' settings.gradle.kts | grep -oE '"[^"]*"' | tr -d '"' || true)
+          app_name=$(grep -oE 'val appName[[:space:]]*=[[:space:]]*"[^"]*"' build.mill | grep -oE '"[^"]*"' | tr -d '"' || true)
           if [ -z "$app_name" ] || [[ "$app_name" == */* ]]; then
             echo "🔴 Release failed: app name could not be resolved."
             exit 1
@@ -89,11 +86,11 @@ jobs:
           # The version guard on pull requests guarantees that every merge into
           # main already carries a bumped versionCode/versionName, so the
           # committed values are the single source of truth for the release.
-          vn=$(grep -oE 'versionName[[:space:]]*=[[:space:]]*"[^"]*"' app/build.gradle.kts | sed -E 's/.*"(.*)"/\1/' | head -n1 || true)
-          vc=$(grep -oE 'versionCode[[:space:]]*=[[:space:]]*[0-9]+' app/build.gradle.kts | grep -oE '[0-9]+' | head -n1 || true)
+          vn=$(grep -oE 'val versionName[[:space:]]*=[[:space:]]*"[^"]*"' build.mill | sed -E 's/.*"(.*)"/\1/' | head -n1 || true)
+          vc=$(grep -oE 'val versionCode[[:space:]]*=[[:space:]]*[0-9]+' build.mill | grep -oE '[0-9]+' | head -n1 || true)
 
           if [ -z "$vn" ] || [ -z "$vc" ]; then
-            echo "🔴 Release failed: could not read versionName/versionCode from app/build.gradle.kts."
+            echo "🔴 Release failed: could not read versionName/versionCode from build.mill."
             exit 1
           fi
           if ! [[ "$vn" =~ ^[0-9A-Za-z.+_-]{1,64}$ ]]; then
@@ -231,7 +228,7 @@ jobs:
               ("Resources", lambda p: p.startswith("app/src/main/res/")
                                         or (p.startswith(("core/", "features/")) and "/src/main/res/" in p)),
               ("Manifest", lambda p: p.endswith("AndroidManifest.xml")),
-              ("Build and dependencies", lambda p: p.endswith((".gradle.kts", ".gradle", ".toml")) or p.endswith("gradle.properties")),
+              ("Build and dependencies", lambda p: p.endswith((".gradle.kts", ".gradle", ".toml")) or p.endswith("gradle.properties") or p.endswith("build.mill") or p.endswith(".mill")),
               ("CI and workflows", lambda p: p.startswith(".github/")),
               ("Documentation", lambda p: p.lower().endswith((".md", ".txt"))),
               ("Other", lambda p: True),
@@ -378,7 +375,7 @@ jobs:
           fi
 
           echo "Keystore verified: PKCS12, alias '$SIGNING_KEY_ALIAS' present."
-          ./gradlew assembleRelease --no-daemon
+          ./mill app.androidApk
 
       - name: Delete the decoded keystore
         if: always()

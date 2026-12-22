@@ -35,7 +35,7 @@ is_shipping() {
     app/*) return 0 ;;
     # SkyPlan ships code from its library modules too, not just :app.
     core/*|features/*) return 0 ;;
-    *.gradle.kts|*.gradle|gradle.properties|settings.gradle.kts|gradle/libs.versions.toml|gradle/wrapper/*) return 0 ;;
+    build.mill|*.mill|*.gradle.kts|*.gradle|gradle.properties|settings.gradle.kts|gradle/libs.versions.toml|gradle/wrapper/*) return 0 ;;
   esac
   return 1
 }
