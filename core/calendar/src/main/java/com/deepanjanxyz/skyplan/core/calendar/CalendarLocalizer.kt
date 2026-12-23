@@ -9,11 +9,8 @@ import com.deepanjanxyz.skyplan.core.localization.R as LocR
 
 object CalendarLocalizer {
 
-  fun effectiveScript(context: Context, useRegionalNumerals: Boolean): NumeralScript {
-    if (!useRegionalNumerals) return NumeralScript.LATIN
-    val lang = LanguageStore.getLanguage(context)
-    return if (lang == AppLanguage.ENGLISH) NumeralScript.BENGALI else lang.script
-  }
+  fun effectiveScript(context: Context, useRegionalNumerals: Boolean): NumeralScript =
+    LanguageStore.getLanguage(context).numeralScript(useRegionalNumerals)
 
   fun formatInt(context: Context, value: Int, useRegionalNumerals: Boolean): String =
     LocalizedNumerals.formatInt(value, effectiveScript(context, useRegionalNumerals))

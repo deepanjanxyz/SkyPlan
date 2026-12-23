@@ -1,0 +1,5 @@
+Sixth alpha of SkyPlan.
+
+• Fixed English showing Bengali digits when regional numerals were enabled
+• Reminder times now use the selected language's digits consistently
+• Added unit tests covering the numeral-script rules

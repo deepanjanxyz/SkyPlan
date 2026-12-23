@@ -541,7 +541,7 @@ private fun TodayReminderRow(
           )
           Text(
             text =
-              "${reminder.formattedTime(context)} · ${reminder.date.localizedShort(context)} (${bn.localizedDayMonth(context, useBengaliNumerals)})",
+              "${reminder.formattedTime(context, useBengaliNumerals)} · ${reminder.date.localizedShort(context)} (${bn.localizedDayMonth(context, useBengaliNumerals)})",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )

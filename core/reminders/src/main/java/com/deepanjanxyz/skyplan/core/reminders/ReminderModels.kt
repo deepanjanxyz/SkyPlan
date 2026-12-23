@@ -5,6 +5,7 @@ import androidx.annotation.StringRes
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.deepanjanxyz.skyplan.core.calendar.GregorianDate
+import com.deepanjanxyz.skyplan.core.localization.LanguageStore
 import com.deepanjanxyz.skyplan.core.localization.LocalizedNumerals
 import com.deepanjanxyz.skyplan.core.localization.R as LocR
 import java.util.Calendar
@@ -106,8 +107,15 @@ data class ReminderItem(
     return String.format(Locale.US, "%d:%02d %s", h12, minute, amPm)
   }
 
-  fun formattedTime(context: Context): String =
-    LocalizedNumerals.formatHourMinute(context, hour, minute)
+  fun formattedTime(context: Context): String = formattedTime(context, false)
+
+  fun formattedTime(context: Context, useRegionalNumerals: Boolean): String =
+    LocalizedNumerals.formatHourMinute(
+      context,
+      hour,
+      minute,
+      LanguageStore.getLanguage(context).numeralScript(useRegionalNumerals),
+    )
 
   fun isSnoozedFromScheduled(): Boolean {
     val scheduled = date.toEpochMillisAt(hour, minute)
