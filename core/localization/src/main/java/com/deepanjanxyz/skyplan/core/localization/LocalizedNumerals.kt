@@ -25,7 +25,11 @@ object LocalizedNumerals {
     return sb.toString()
   }
 
-  fun formatHour24(context: Context, hour24: Int): String {
+  fun formatHour24(
+    context: Context,
+    hour24: Int,
+    script: NumeralScript = NumeralScript.LATIN,
+  ): String {
     val amPm =
       if (hour24 < 12) context.getString(R.string.time_period_am)
       else context.getString(R.string.time_period_pm)
@@ -35,10 +39,15 @@ object LocalizedNumerals {
         hour24 > 12 -> hour24 - 12
         else -> hour24
       }
-    return context.getString(R.string.fmt_hour_period, h12, amPm)
+    return formatDigitsInString(context.getString(R.string.fmt_hour_period, h12, amPm), script)
   }
 
-  fun formatHourMinute(context: Context, hour24: Int, minute: Int): String {
+  fun formatHourMinute(
+    context: Context,
+    hour24: Int,
+    minute: Int,
+    script: NumeralScript = NumeralScript.LATIN,
+  ): String {
     val amPm =
       if (hour24 < 12) context.getString(R.string.time_period_am)
       else context.getString(R.string.time_period_pm)
@@ -48,6 +57,9 @@ object LocalizedNumerals {
         hour24 > 12 -> hour24 - 12
         else -> hour24
       }
-    return context.getString(R.string.fmt_hour_minute_period, h12, minute, amPm)
+    return formatDigitsInString(
+      context.getString(R.string.fmt_hour_minute_period, h12, minute, amPm),
+      script,
+    )
   }
 }

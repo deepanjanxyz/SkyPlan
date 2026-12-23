@@ -21,8 +21,8 @@ object Versions {
   val composeBom = "2026.12.00"
 
   val appName = "SkyPlan"
-  val versionCode = 5
-  val versionName = "1.0.0-alpha5"
+  val versionCode = 6
+  val versionName = "1.0.0-alpha6"
 
   val coreKtx = "1.19.1"
   val coroutines = "1.11.0"

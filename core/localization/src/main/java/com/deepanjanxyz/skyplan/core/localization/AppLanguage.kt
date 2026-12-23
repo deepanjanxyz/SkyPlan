@@ -36,6 +36,14 @@ enum class AppLanguage(
 
   fun toLocale(): Locale = Locale.forLanguageTag(tag)
 
+  /**
+   * The digit script this language should render numbers in. English keeps Latin
+   * digits even when regional numerals are enabled, which the calendar layer used
+   * to get wrong by forcing Bengali digits on English.
+   */
+  fun numeralScript(useRegionalNumerals: Boolean): NumeralScript =
+    if (useRegionalNumerals) script else NumeralScript.LATIN
+
   companion object {
     val DEFAULT: AppLanguage = ENGLISH
 

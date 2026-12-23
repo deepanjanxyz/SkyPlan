@@ -211,7 +211,14 @@ fun ReminderEditorSheet(
         ) {
           Icon(Icons.Rounded.Schedule, contentDescription = null, modifier = Modifier.size(18.dp))
           Spacer(Modifier.width(6.dp))
-          Text(LocalizedNumerals.formatHourMinute(context, selectedHour, selectedMinute))
+          Text(
+            LocalizedNumerals.formatHourMinute(
+              context,
+              selectedHour,
+              selectedMinute,
+              CalendarLocalizer.effectiveScript(context, useBengaliNumerals),
+            )
+          )
         }
       }
 
@@ -227,7 +234,16 @@ fun ReminderEditorSheet(
               selectedHour = h
               selectedMinute = m
             },
-            label = { Text(LocalizedNumerals.formatHourMinute(context, h, m)) },
+            label = {
+              Text(
+                LocalizedNumerals.formatHourMinute(
+                  context,
+                  h,
+                  m,
+                  CalendarLocalizer.effectiveScript(context, useBengaliNumerals),
+                )
+              )
+            },
           )
         }
       }
